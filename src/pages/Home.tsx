@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import {
     Waves, ArrowRight,
-    Users, MapPin, MessageCircle, Youtube, Activity
+    Users, MapPin, MessageCircle, Youtube, Activity, CalendarCheck
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { client } from '../sanity';
@@ -257,6 +257,21 @@ export const Home = () => {
                                     );
                                 })}
                                 <RevealOnScroll className="delay-1">
+                                    <Link to="/servicios/pack-progreso-trimestral" className="service-card glass" style={{ textDecoration: 'none', color: 'inherit' }}>
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                                            <div className="service-icon"><CalendarCheck size={28} /></div>
+                                            <span style={{ fontSize: '0.7rem', fontWeight: 800, background: 'rgba(0, 242, 254, 0.1)', border: '1px solid rgba(0, 242, 254, 0.25)', padding: '0.2rem 0.6rem', borderRadius: '6px', color: '#00f2fe', letterSpacing: '0.05em' }}>
+                                                PRESENCIAL · 5+1
+                                            </span>
+                                        </div>
+                                        <h3>Pack Progreso Trimestral (5+1)</h3>
+                                        <p>5 sesiones presenciales de 1 h + 1 gratis en la piscina de Cabrils por 300€ (50€/sesión). Sin entrada del entrenador y con validez de 3 meses.</p>
+                                        <span className="text-gradient" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginTop: 'auto', fontWeight: 'bold', fontSize: '0.95rem' }}>
+                                            Ver pack trimestral <ArrowRight size={16} />
+                                        </span>
+                                    </Link>
+                                </RevealOnScroll>
+                                <RevealOnScroll className="delay-1">
                                     <a href="https://swimtific.com" target="_blank" rel="noopener noreferrer" className="service-card glass" style={{ textDecoration: 'none', color: 'inherit' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                                             <div className="service-icon"><Activity size={28} /></div>
@@ -302,6 +317,22 @@ export const Home = () => {
                                         <p>Sesiones técnicas intensivas en el mar. Grabación subacuática HD, análisis de brazada, corrección en directo y seguridad.</p>
                                         <span className="text-gradient" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginTop: 'auto', fontWeight: 'bold', fontSize: '0.95rem' }}>
                                             Reservar clínic <ArrowRight size={16} />
+                                        </span>
+                                    </Link>
+                                </RevealOnScroll>
+
+                                <RevealOnScroll className="delay-3">
+                                    <Link to="/servicios/pack-progreso-trimestral" className="service-card glass" style={{ textDecoration: 'none', color: 'inherit' }}>
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                                            <div className="service-icon"><CalendarCheck size={28} /></div>
+                                            <span style={{ fontSize: '0.7rem', fontWeight: 800, background: 'rgba(0, 242, 254, 0.1)', border: '1px solid rgba(0, 242, 254, 0.25)', padding: '0.2rem 0.6rem', borderRadius: '6px', color: '#00f2fe', letterSpacing: '0.05em' }}>
+                                                PRESENCIAL · 5+1
+                                            </span>
+                                        </div>
+                                        <h3>Pack Progreso Trimestral (5+1)</h3>
+                                        <p>5 sesiones presenciales de 1 h + 1 gratis en la piscina de Cabrils por 300€ (50€/sesión). Sin entrada del entrenador y con validez de 3 meses.</p>
+                                        <span className="text-gradient" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginTop: 'auto', fontWeight: 'bold', fontSize: '0.95rem' }}>
+                                            Ver pack trimestral <ArrowRight size={16} />
                                         </span>
                                     </Link>
                                 </RevealOnScroll>

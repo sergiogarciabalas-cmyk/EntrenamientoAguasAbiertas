@@ -36,6 +36,7 @@ async function generateSitemap() {
             '/cookies',
             '/webinars',
             '/clases-presenciales',
+            '/servicios/pack-progreso-trimestral',
             '/area-privada'
         ];
 

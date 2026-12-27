@@ -13,6 +13,7 @@ import { Post } from './pages/Post.tsx'
 import { Page } from './pages/Page.tsx'
 import { Contact } from './pages/Contact.tsx'
 import { ServiceDetail } from './pages/ServiceDetail.tsx'
+import { PackProgresoTrimestral } from './pages/PackProgresoTrimestral.tsx'
 import { NotFound } from './pages/NotFound.tsx'
 const StudioPage = lazy(() => import('./Studio.tsx'))
 
@@ -34,6 +35,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="cookies" element={<Page fixedSlug="politica-de-cookies" />} />
             <Route path="webinars" element={<Page fixedSlug="webinars" />} />
             <Route path="clases-presenciales" element={<Page fixedSlug="clases-presenciales" />} />
+            <Route path="pack-progreso-trimestral" element={<PackProgresoTrimestral />} />
 
             {/* Old WordPress root-level service routes for SEO / Backward compatibility */}
             <Route path="clinics-presenciales" element={<ServiceDetail fixedSlug="clinics-presenciales" />} />
@@ -43,6 +45,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="asesoramiento-entrenamiento" element={<ServiceDetail fixedSlug="asesoramiento-entrenamiento" />} />
             <Route path="servicios">
               <Route index element={<Page fixedSlug="servicios-sergi-swim-coach" />} />
+              <Route path="pack-progreso-trimestral" element={<PackProgresoTrimestral />} />
               <Route path=":slug" element={<ServiceDetail />} />
             </Route>
             

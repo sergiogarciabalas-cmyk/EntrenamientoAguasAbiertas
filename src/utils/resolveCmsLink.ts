@@ -18,6 +18,7 @@ const DIRECT_ROUTE_MAP = new Map<string, string>([
   ['/blog', '/blog'],
   ['/plan-entrenamiento-online-o-mixto', '/servicios/plan-entrenamiento-online-o-mixto'],
   ['/clinics-presenciales', '/servicios/clinics-presenciales'],
+  ['/pack-progreso-trimestral', '/servicios/pack-progreso-trimestral'],
   ['/asesoramiento-entrenamiento', '/servicios/asesoramiento-entrenamiento'],
   ['/planes-entrenamiento-en-grupo', '/servicios/planes-entrenamiento-en-grupo'],
   ['/informe-tecnico-y-antropometria', '/servicios/informe-tecnico-y-antropometria'],

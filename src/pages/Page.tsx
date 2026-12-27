@@ -34,6 +34,12 @@ const ptComponents: any = {
             if (htmlContent.includes('wp-image-2925') || htmlContent.includes('d4a87fc141d908000f0881e86ec703eb0fc0f354-1024x430')) {
                 htmlContent = `<img fetchpriority="high" decoding="async" src="/swimtific-calendar.png" class="attachment-large size-large" alt="Plan entrenamiento online y mixto - Swimtific" style="width: 100%; border-radius: 1rem; margin-top: 1rem; margin-bottom: 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.15);" />`;
             }
+            if (htmlContent.includes('/clases-presenciales') && htmlContent.includes('</table>') && !htmlContent.includes('pack-progreso-trimestral')) {
+                htmlContent = htmlContent.replace(
+                    /(<tr[^>]*>[\s\S]*?\/clases-presenciales[\s\S]*?<\/tr>)/i,
+                    `$1<tr style="height: 54px;"><td style="width: 25%; height: 54px; text-align: center;"><strong><a href="/servicios/pack-progreso-trimestral">Pack Progreso Trimestral (5+1)</a></strong></td><td style="height: 54px; text-align: center;" colspan="3"><strong>300€ (IVA incl.)</strong> · 5+1 sesiones de 60 min en Piscina de Cabrils (50€/sesión)</td></tr>`
+                );
+            }
             return (
                 <div
                     className="wp-raw-html"
@@ -164,6 +170,48 @@ export const Page = ({ fixedSlug }: { fixedSlug?: string }) => {
                                 })}
                                 components={ptComponents}
                             />
+                        </div>
+                    </RevealOnScroll>
+                )}
+
+                {(slug === 'servicios-sergi-swim-coach' || slug === 'clases-presenciales') && (
+                    <RevealOnScroll>
+                        <div
+                            className="glass"
+                            style={{
+                                marginTop: '2.5rem',
+                                padding: '2rem',
+                                borderRadius: '1.25rem',
+                                border: '1px solid rgba(0, 242, 254, 0.3)',
+                                background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.08), rgba(15, 23, 42, 0.6))',
+                            }}
+                        >
+                            <span
+                                style={{
+                                    display: 'inline-block',
+                                    fontSize: '0.7rem',
+                                    fontWeight: 800,
+                                    letterSpacing: '0.08em',
+                                    textTransform: 'uppercase',
+                                    padding: '0.3rem 0.8rem',
+                                    borderRadius: '9999px',
+                                    background: 'rgba(0, 242, 254, 0.12)',
+                                    border: '1px solid rgba(0, 242, 254, 0.35)',
+                                    color: 'var(--color-primary)',
+                                    marginBottom: '1rem',
+                                }}
+                            >
+                                NUEVO · PRESENCIAL · PISCINA DE CABRILS
+                            </span>
+                            <h2 style={{ fontSize: '1.65rem', marginBottom: '0.75rem', color: '#ffffff' }}>
+                                Pack Progreso Trimestral <span className="text-gradient">(5+1)</span>
+                            </h2>
+                            <p style={{ color: 'var(--color-text-muted)', lineHeight: 1.65, marginBottom: '1.5rem', fontSize: '1.05rem' }}>
+                                Contrata 5 sesiones presenciales de 1 hora en la piscina de Cabrils por <strong style={{ color: '#ffffff' }}>300€ (IVA incluido)</strong> y obtén 1 entrenamiento gratuito de regalo (<strong style={{ color: 'var(--color-primary)' }}>50€/sesión</strong> en lugar de 60€). Sin coste de entrada para el entrenador y con 3 meses de validez desde la primera sesión.
+                            </p>
+                            <Link to="/servicios/pack-progreso-trimestral" className="btn btn-primary">
+                                Ver condiciones y reservar Pack (5+1)
+                            </Link>
                         </div>
                     </RevealOnScroll>
                 )}

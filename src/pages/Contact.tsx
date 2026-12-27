@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
 import { RevealOnScroll } from '../components/RevealOnScroll';
-import { Link } from 'react-router-dom'; // Importamos Link para la política
+import { Link, useSearchParams } from 'react-router-dom'; // Importamos Link para la política
 import { useSEO } from '../hooks/useSEO';
 
 export const Contact = () => {
@@ -11,6 +11,8 @@ export const Contact = () => {
         canonical: 'https://entrenamientoaguasabiertas.com/contacto'
     });
 
+    const [searchParams] = useSearchParams();
+    const initialService = searchParams.get('servicio') || 'Planes de Entrenamiento';
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -172,12 +174,15 @@ export const Contact = () => {
                                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                                             <label htmlFor="service" style={{ fontSize: '0.9rem', fontWeight: 'bold' }}>Motivo de la consulta</label>
                                             <select
+                                                key={initialService}
                                                 id="service"
                                                 name="service"
+                                                defaultValue={initialService}
                                                 style={{ padding: '0.8rem', borderRadius: '0.5rem', border: '1px solid rgba(255,255,255,0.1)', background: '#1c243a', color: 'var(--color-text)', width: '100%' }}
                                             >
                                                 <option value="Planes de Entrenamiento">Planes de Entrenamiento</option>
                                                 <option value="Clínics Presenciales">Clínics Presenciales</option>
+                                                <option value="Pack Progreso Trimestral (5+1)">Pack Progreso Trimestral (5+1) · Cabrils</option>
                                                 <option value="Asesoría">Asesoría / Consultas</option>
                                                 <option value="Otro">Otro</option>
                                             </select>

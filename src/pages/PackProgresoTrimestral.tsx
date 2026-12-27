@@ -92,23 +92,36 @@ const WHATSAPP_URL =
 export const PackProgresoTrimestral = () => {
     const serviceSchema = {
         '@context': 'https://schema.org',
-        '@type': 'Service',
-        name: 'Pack Progreso Trimestral (5+1) · Piscina de Cabrils',
-        description:
-            'Contrata 5 sesiones presenciales de 1 hora en la piscina de Cabrils por 300€ (IVA incluido) y obtén 1 entrenamiento gratis (50€/sesión). Sin entrada del entrenador.',
-        provider: {
-            '@type': 'SportsClub',
-            name: 'Sergi Swim Coach - Entrenamiento Aguas Abiertas',
-            url: 'https://entrenamientoaguasabiertas.com/',
-        },
-        areaServed: 'Cabrils, Barcelona',
-        offers: {
-            '@type': 'Offer',
-            price: '300',
-            priceCurrency: 'EUR',
-            availability: 'https://schema.org/InStock',
-            url: 'https://entrenamientoaguasabiertas.com/servicios/pack-progreso-trimestral',
-        },
+        '@graph': [
+            {
+                '@type': 'Service',
+                name: 'Pack Progreso Trimestral (5+1) · Piscina de Cabrils',
+                description:
+                    'Contrata 5 sesiones presenciales de 1 hora en la piscina de Cabrils por 300€ (IVA incluido) y obtén 1 entrenamiento gratis (50€/sesión). Sin entrada del entrenador.',
+                provider: {
+                    '@id': 'https://entrenamientoaguasabiertas.com/#organization',
+                },
+                areaServed: 'Cabrils, Barcelona',
+                offers: {
+                    '@type': 'Offer',
+                    price: '300',
+                    priceCurrency: 'EUR',
+                    availability: 'https://schema.org/InStock',
+                    url: 'https://entrenamientoaguasabiertas.com/servicios/pack-progreso-trimestral',
+                },
+            },
+            {
+                '@type': 'FAQPage',
+                mainEntity: FAQS.map((faq) => ({
+                    '@type': 'Question',
+                    name: faq.question,
+                    acceptedAnswer: {
+                        '@type': 'Answer',
+                        text: faq.answer,
+                    },
+                })),
+            },
+        ],
     };
 
     useSEO({

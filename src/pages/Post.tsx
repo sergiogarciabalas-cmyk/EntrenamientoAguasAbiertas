@@ -4,7 +4,7 @@ import { client } from '../sanity';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 import { PortableText } from '@portabletext/react';
 import imageUrlBuilder from '@sanity/image-url';
-import { ArrowLeft, Clock, Share2, MessageCircle, Link as LinkIcon, Twitter, Facebook, Linkedin } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, Share2, MessageCircle, Link as LinkIcon, Twitter, Facebook, Linkedin } from 'lucide-react';
 import he from 'he';
 import { useSEO } from '../hooks/useSEO';
 import { Newsletter } from '../components/Newsletter';
@@ -311,6 +311,71 @@ export const Post = () => {
                     <div className="portable-text-container" style={{ fontSize: '1.1rem' }}>
                         <PortableText value={postData.body} components={ptComponents} />
                     </div>
+                </RevealOnScroll>
+
+                <RevealOnScroll className="delay-3">
+                    <section
+                        className="glass"
+                        style={{
+                            marginTop: '3.5rem',
+                            padding: '2.25rem',
+                            borderRadius: '1.25rem',
+                            border: '1px solid rgba(0, 242, 254, 0.25)',
+                            background: 'linear-gradient(135deg, rgba(0, 242, 254, 0.06), rgba(15, 23, 42, 0.65))',
+                        }}
+                    >
+                        <h3 style={{ fontSize: '1.45rem', marginBottom: '0.6rem', color: '#ffffff' }}>
+                            ¿Quieres mejorar tu técnica o preparar tu próxima travesía?
+                        </h3>
+                        <p style={{ color: 'var(--color-text-muted)', marginBottom: '1.5rem', lineHeight: 1.6 }}>
+                            Entrena con metodología científica y seguimiento real junto a Sergi García (online o presencial en el Maresme).
+                        </p>
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginBottom: '1.25rem' }}>
+                            <Link
+                                to="/servicios/plan-entrenamiento-online-o-mixto"
+                                style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '0.4rem',
+                                    padding: '1.25rem',
+                                    borderRadius: '0.9rem',
+                                    background: 'rgba(255, 255, 255, 0.04)',
+                                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                                    textDecoration: 'none',
+                                    color: 'inherit',
+                                }}
+                            >
+                                <span style={{ fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.06em', color: 'var(--color-primary)' }}>ONLINE / MIXTO</span>
+                                <strong style={{ color: '#ffffff', fontSize: '1.05rem' }}>Planes de Entrenamiento Online</strong>
+                                <span style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>Desde 60€/mes · Plan 100% adaptado a tu nivel y objetivos</span>
+                            </Link>
+                            <Link
+                                to="/servicios/pack-progreso-trimestral"
+                                style={{
+                                    display: 'flex',
+                                    flexDirection: 'column',
+                                    gap: '0.4rem',
+                                    padding: '1.25rem',
+                                    borderRadius: '0.9rem',
+                                    background: 'rgba(0, 242, 254, 0.07)',
+                                    border: '1px solid rgba(0, 242, 254, 0.3)',
+                                    textDecoration: 'none',
+                                    color: 'inherit',
+                                }}
+                            >
+                                <span style={{ fontSize: '0.7rem', fontWeight: 800, letterSpacing: '0.06em', color: '#00f2fe' }}>PRESENCIAL · 5+1</span>
+                                <strong style={{ color: '#ffffff', fontSize: '1.05rem' }}>Pack Progreso Trimestral (5+1) · Cabrils</strong>
+                                <span style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>300€ (50€/sesión) · 5 sesiones + 1 gratis en Piscina de Cabrils</span>
+                            </Link>
+                        </div>
+                        <Link
+                            to="/servicios"
+                            className="text-gradient"
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontWeight: 700, fontSize: '0.95rem', textDecoration: 'none' }}
+                        >
+                            Ver todos los servicios <ArrowRight size={16} />
+                        </Link>
+                    </section>
                 </RevealOnScroll>
 
                 <RevealOnScroll className="delay-3">

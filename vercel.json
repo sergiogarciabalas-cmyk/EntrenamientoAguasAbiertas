@@ -1,9 +1,23 @@
 {
+  "redirects": [
+    { "source": "/clinics-presenciales", "destination": "/servicios/clinics-presenciales", "permanent": true },
+    { "source": "/plan-entrenamiento-online-o-mixto", "destination": "/servicios/plan-entrenamiento-online-o-mixto", "permanent": true },
+    { "source": "/planes-entrenamiento-en-grupo", "destination": "/servicios/planes-entrenamiento-en-grupo", "permanent": true },
+    { "source": "/informe-tecnico-y-antropometria", "destination": "/servicios/informe-tecnico-y-antropometria", "permanent": true },
+    { "source": "/asesoramiento-entrenamiento", "destination": "/servicios/asesoramiento-entrenamiento", "permanent": true },
+    { "source": "/pack-progreso-trimestral", "destination": "/servicios/pack-progreso-trimestral", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/:path*" },
     { "source": "/og-cache/:path*", "destination": "/og-cache/:path*" },
     { "source": "/blog/:slug", "destination": "/api/og?slug=:slug" },
+    { "source": "/servicios", "destination": "/api/og?route=servicios" },
+    { "source": "/servicios/:slug", "destination": "/api/og?route=servicios/:slug" },
+    { "source": "/clases-presenciales", "destination": "/api/og?route=clases-presenciales" },
+    { "source": "/sobre-mi", "destination": "/api/og?route=sobre-mi" },
+    { "source": "/contacto", "destination": "/api/og?route=contacto" },
+    { "source": "/blog", "destination": "/api/og?route=blog" },
+    { "source": "/webinars", "destination": "/api/og?route=webinars" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
-

@@ -27,67 +27,63 @@ async function generateSitemap() {
         const services = await fetchSanity(`*[_type == "service"]{ "slug": slug.current, _updatedAt }`);
 
         const staticRoutes = [
-            '/',
-            '/sobre-mi',
-            '/blog',
-            '/contacto',
-            '/aviso-legal',
-            '/privacidad',
-            '/cookies',
-            '/webinars',
-            '/clases-presenciales',
-            '/servicios/pack-progreso-trimestral',
-            '/area-privada'
+            { path: '/', changefreq: 'weekly', priority: '1.0' },
+            { path: '/servicios', changefreq: 'weekly', priority: '0.9' },
+            { path: '/servicios/pack-progreso-trimestral', changefreq: 'weekly', priority: '0.9' },
+            { path: '/servicios/plan-entrenamiento-online-o-mixto', changefreq: 'weekly', priority: '0.9' },
+            { path: '/servicios/planes-entrenamiento-en-grupo', changefreq: 'weekly', priority: '0.9' },
+            { path: '/servicios/clinics-presenciales', changefreq: 'weekly', priority: '0.9' },
+            { path: '/servicios/asesoramiento-entrenamiento', changefreq: 'weekly', priority: '0.9' },
+            { path: '/servicios/informe-tecnico-y-antropometria', changefreq: 'weekly', priority: '0.9' },
+            { path: '/clases-presenciales', changefreq: 'weekly', priority: '0.9' },
+            { path: '/sobre-mi', changefreq: 'monthly', priority: '0.8' },
+            { path: '/blog', changefreq: 'weekly', priority: '0.8' },
+            { path: '/contacto', changefreq: 'monthly', priority: '0.8' },
+            { path: '/webinars', changefreq: 'monthly', priority: '0.7' },
+            { path: '/aviso-legal', changefreq: 'yearly', priority: '0.3' },
+            { path: '/privacidad', changefreq: 'yearly', priority: '0.3' },
+            { path: '/cookies', changefreq: 'yearly', priority: '0.3' },
         ];
 
+        const seenUrls = new Set();
         let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
         xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 
-        staticRoutes.forEach(route => {
+        const addUrl = (loc, changefreq, priority, lastmod) => {
+            if (seenUrls.has(loc)) return;
+            seenUrls.add(loc);
             xml += `  <url>\n`;
-            xml += `    <loc>${SITE_URL}${route}</loc>\n`;
-            xml += `    <changefreq>weekly</changefreq>\n`;
-            xml += `    <priority>${route === '/' ? '1.0' : '0.8'}</priority>\n`;
+            xml += `    <loc>${loc}</loc>\n`;
+            if (lastmod) {
+                xml += `    <lastmod>${new Date(lastmod).toISOString()}</lastmod>\n`;
+            }
+            xml += `    <changefreq>${changefreq}</changefreq>\n`;
+            xml += `    <priority>${priority}</priority>\n`;
             xml += `  </url>\n`;
+        };
+
+        staticRoutes.forEach(({ path: routePath, changefreq, priority }) => {
+            addUrl(`${SITE_URL}${routePath}`, changefreq, priority);
         });
 
         if (posts) {
             posts.forEach((post) => {
                 if (!post.slug) return;
-                xml += `  <url>\n`;
-                xml += `    <loc>${SITE_URL}/blog/${post.slug}</loc>\n`;
-                xml += `    <lastmod>${new Date(post._updatedAt).toISOString()}</lastmod>\n`;
-                xml += `    <changefreq>monthly</changefreq>\n`;
-                xml += `    <priority>0.7</priority>\n`;
-                xml += `  </url>\n`;
+                addUrl(`${SITE_URL}/blog/${post.slug}`, 'monthly', '0.7', post._updatedAt);
             });
         }
 
         if (services) {
             services.forEach((service) => {
                 if (!service.slug) return;
-                const isHardcoded = [
-                    'clinics-presenciales', 
-                    'plan-entrenamiento-online-o-mixto', 
-                    'planes-entrenamiento-en-grupo', 
-                    'informe-tecnico-y-antropometria', 
-                    'asesoramiento-entrenamiento'
-                ].includes(service.slug);
-                const route = isHardcoded ? `/${service.slug}` : `/servicios/${service.slug}`;
-                xml += `  <url>\n`;
-                xml += `    <loc>${SITE_URL}${route}</loc>\n`;
-                xml += `    <lastmod>${new Date(service._updatedAt).toISOString()}</lastmod>\n`;
-                xml += `    <changefreq>monthly</changefreq>\n`;
-                xml += `    <priority>0.8</priority>\n`;
-                xml += `  </url>\n`;
+                addUrl(`${SITE_URL}/servicios/${service.slug}`, 'weekly', '0.9', service._updatedAt);
             });
         }
 
         const publicPath = path.resolve(__dirname, '../public/sitemap.xml');
-        fs.writeFileSync(publicPath, xml + '</urlset>');
+        fs.writeFileSync(publicPath, xml + '</urlset>\n');
 
-        const total = staticRoutes.length + (posts?.length || 0) + (services?.length || 0);
-        console.log(`✅ Sitemap generado exitosamente en public/sitemap.xml con ${total} rastros.`);
+        console.log(`✅ Sitemap generado exitosamente en public/sitemap.xml con ${seenUrls.size} URLs únicas.`);
         process.exit(0);
     } catch (error) {
         console.error('Error generando sitemap:', error);

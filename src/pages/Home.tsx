@@ -19,55 +19,39 @@ const heroImages = [
 export const Home = () => {
     const homeSchema = {
         "@context": "https://schema.org",
-        "@type": "SportsClub",
-        "name": "Sergi Swim Coach - Entrenamiento Aguas Abiertas",
-        "image": "https://entrenamientoaguasabiertas.com/og-image.jpg",
-        "@id": "https://entrenamientoaguasabiertas.com/#sportsclub",
-        "url": "https://entrenamientoaguasabiertas.com/",
-        "telephone": "+34627767412",
-        "priceRange": "$$",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Mataró y alrededores",
-            "addressLocality": "Mataró",
-            "postalCode": "08301",
-            "addressRegion": "Barcelona",
-            "addressCountry": "ES"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 41.5381,
-            "longitude": 2.4447
-        },
-        "openingHoursSpecification": {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-                "Sunday"
-            ],
-            "opens": "08:00",
-            "closes": "21:00"
-        },
-        "sameAs": [
-            "https://instagram.com/SergiSwimCoach",
-            "https://www.youtube.com/channel/UC6-Hg55x3IAfAY_NcOkouAg"
-        ],
-        "coach": {
-            "@type": "Person",
-            "name": "Sergi García Balastegui",
-            "jobTitle": "Entrenador de Aguas Abiertas y Natación de Alto Rendimiento",
-            "url": "https://entrenamientoaguasabiertas.com/sobre-mi"
-        }
+        "@type": "ItemList",
+        "name": "Servicios de entrenamiento de natación y aguas abiertas",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Planes de entrenamiento online y mixtos",
+                "url": "https://entrenamientoaguasabiertas.com/servicios/plan-entrenamiento-online-o-mixto"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Pack Progreso Trimestral (5+1) · Piscina de Cabrils",
+                "url": "https://entrenamientoaguasabiertas.com/servicios/pack-progreso-trimestral"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Clínics presenciales de aguas abiertas",
+                "url": "https://entrenamientoaguasabiertas.com/servicios/clinics-presenciales"
+            },
+            {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Asesoría de entrenamiento",
+                "url": "https://entrenamientoaguasabiertas.com/servicios/asesoramiento-entrenamiento"
+            }
+        ]
     };
 
     useSEO({
-        title: 'Entrenador de Aguas Abiertas y Natación | Sergi García',
-        description: 'Descubre las aguas abiertas a otro nivel con Sergi García. Mejora tu forma física mediante la natación y prepárate para retos de aguas abiertas.',
+        title: 'Entrenador de Aguas Abiertas y Natación Online y en Barcelona (Maresme) | Sergi Swim Coach',
+        description: 'Entrenamiento personalizado de aguas abiertas y natación en Cabrils, Mataró y El Maresme (Barcelona) y online. Planes a medida, clases presenciales, Pack 5+1 y clínics con Sergi García.',
         canonical: 'https://entrenamientoaguasabiertas.com/',
         schema: homeSchema
     });
@@ -111,21 +95,26 @@ export const Home = () => {
             {/* HERO SECTION */}
             <section className="hero" id="inicio" style={{ minHeight: '92vh', position: 'relative', overflow: 'hidden', padding: 0, display: 'flex', alignItems: 'center' }}>
                 {heroImages.map((src, index) => (
-                    <div
+                    <img
                         key={src}
+                        src={src}
+                        alt={`Entrenamiento de aguas abiertas y natación con Sergi García ${index + 1}`}
+                        loading={index === 0 ? 'eager' : 'lazy'}
+                        decoding={index === 0 ? 'sync' : 'async'}
+                        fetchPriority={index === 0 ? 'high' : 'low'}
                         style={{
                             position: 'absolute',
                             inset: 0,
-                            backgroundImage: `url("${src}")`,
-                            backgroundSize: 'cover',
-                            backgroundPosition: 'center',
-                            backgroundRepeat: 'no-repeat',
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            objectPosition: 'center',
                             opacity: currentImageIndex === index ? 1 : 0,
                             transition: 'opacity 1.8s ease-in-out, transform 9s ease-out',
                             transform: currentImageIndex === index ? 'scale(1.05)' : 'scale(1.01)',
                             zIndex: 0
                         }}
-                    ></div>
+                    />
                 ))}
 
                 {/* Integration overlay gradient */}

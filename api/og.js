@@ -1,97 +1,301 @@
-export default async function handler(req, res) {
-    const { slug } = req.query;
-    const siteName = 'Entrenamiento Aguas Abiertas';
-    const siteBrand = 'Sergi Swim Coach';
-    const siteUrl = 'https://www.entrenamientoaguasabiertas.com';
-    const defaultOgImage = `${siteUrl}/og-image.jpg`;
+const SITE_NAME = 'Entrenamiento Aguas Abiertas';
+const SITE_BRAND = 'Sergi Swim Coach';
+const SITE_URL = 'https://entrenamientoaguasabiertas.com';
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
-    const escapeHtmlAttr = (value = '') =>
-        String(value)
-            .replace(/&/g, '&amp;')
-            .replace(/"/g, '&quot;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
+const STATIC_ROUTE_SEO = {
+    servicios: {
+        title: 'Servicios de Entrenamiento de Natación y Aguas Abiertas | Sergi Swim Coach',
+        description:
+            'Planes de entrenamiento online y mixtos, Pack Progreso Trimestral (5+1) en Cabrils, clases presenciales en el Maresme, clínics, asesoramiento e informe técnico.',
+        noscriptHtml: `
+            <h1>Servicios de Entrenamiento de Natación y Aguas Abiertas</h1>
+            <p>Descubre todos los servicios de Sergi García (Sergi Swim Coach) para nadadores de todos los niveles, online y presencial en Cabrils, Mataró y El Maresme (Barcelona).</p>
+            <ul>
+                <li><a href="/servicios/pack-progreso-trimestral">Pack Progreso Trimestral (5+1) en Piscina de Cabrils · 300€ (50€/sesión)</a></li>
+                <li><a href="/servicios/plan-entrenamiento-online-o-mixto">Planes de entrenamiento individualizados online o mixtos</a></li>
+                <li><a href="/servicios/planes-entrenamiento-en-grupo">Planes de entrenamiento en grupo</a></li>
+                <li><a href="/clases-presenciales">Clases presenciales de natación y aguas abiertas</a></li>
+                <li><a href="/servicios/clinics-presenciales">Clínics presenciales de tecnificación</a></li>
+                <li><a href="/servicios/asesoramiento-entrenamiento">Asesoramiento sobre entrenamiento</a></li>
+                <li><a href="/servicios/informe-tecnico-y-antropometria">Informe técnico biomecánico y antropometría</a></li>
+            </ul>`,
+    },
+    'servicios/pack-progreso-trimestral': {
+        title: 'Pack Progreso Trimestral (5+1) · Piscina de Cabrils | Sergi García',
+        description:
+            'Contrata 5 sesiones presenciales de 1 hora en la piscina de Cabrils por 300€ (IVA incluido) y obtén 1 entrenamiento gratis (50€/sesión). Sin entrada del entrenador.',
+        schema: {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: 'Pack Progreso Trimestral (5+1) · Piscina de Cabrils',
+            description:
+                '5 sesiones presenciales de 1 hora + 1 sesión gratuita de regalo (6 sesiones de 60 minutos) en la piscina de Cabrils por 300€ IVA incluido (50€/sesión). Sin coste de entrada para el entrenador.',
+            provider: { '@id': `${SITE_URL}/#organization` },
+            areaServed: 'Cabrils, Barcelona',
+            offers: {
+                '@type': 'Offer',
+                price: '300',
+                priceCurrency: 'EUR',
+                availability: 'https://schema.org/InStock',
+                url: `${SITE_URL}/servicios/pack-progreso-trimestral`,
+            },
+        },
+        noscriptHtml: `
+            <h1>Pack Progreso Trimestral (5+1) · Piscina de Cabrils</h1>
+            <p>Contrata 5 sesiones presenciales de 1 hora en la piscina de Cabrils por 300€ (IVA incluido) y obtén 1 entrenamiento gratuito de regalo (50€/sesión en lugar de 60€).</p>
+            <p>Duración estricta de 60 minutos por sesión. Sin coste de entrada del entrenador. Validez de 3 meses desde la primera sesión. Mínimo recomendado de 2 clases al mes.</p>
+            <p><a href="/contacto?servicio=Pack+Progreso+Trimestral+(5%2B1)">Reservar mi Pack (5+1)</a></p>`,
+    },
+    'servicios/plan-entrenamiento-online-o-mixto': {
+        title: 'Planes de Entrenamiento de Natación Online y Mixtos | Sergi Swim Coach',
+        description:
+            'Planes mensuales individualizados de natación y aguas abiertas desde 60€/mes (online) o 90€/mes (mixto con clase presencial). Seguimiento real con Sergi García.',
+        schema: {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: 'Planes de entrenamiento individualizados online o mixtos',
+            description:
+                'Plan de entrenamiento mensual adaptado a tu nivel y objetivos para piscina y aguas abiertas, con seguimiento mediante aplicación.',
+            provider: { '@id': `${SITE_URL}/#organization` },
+            areaServed: 'España (Online) y El Maresme (Barcelona)',
+            offers: {
+                '@type': 'Offer',
+                price: '60',
+                priceCurrency: 'EUR',
+                url: `${SITE_URL}/servicios/plan-entrenamiento-online-o-mixto`,
+            },
+        },
+        noscriptHtml: `
+            <h1>Planes de Entrenamiento Individualizados (Online y Mixto)</h1>
+            <p>Plan mensual online desde 60€/mes y plan mixto individualizado con clase presencial por 90€/mes. Adaptados a piscina y aguas abiertas con seguimiento en aplicación.</p>
+            <p><a href="/contacto">Solicitar plan de entrenamiento</a></p>`,
+    },
+    'servicios/planes-entrenamiento-en-grupo': {
+        title: 'Planes de Entrenamiento de Natación en Grupo | Sergi Swim Coach',
+        description:
+            'Entrena en grupo con planificación online mensual y 1 clase presencial al mes en piscina o mar. Desde 35€/mes por persona para clubes y grupos de nadadores.',
+        noscriptHtml: `
+            <h1>Planes de Entrenamiento en Grupo</h1>
+            <p>Planificación online mensual y 1 clase presencial en grupo al mes para grupos de 5 a más de 21 nadadores (desde 35€/mes por persona).</p>
+            <p><a href="/contacto">Consultar tarifas para tu grupo</a></p>`,
+    },
+    'servicios/clinics-presenciales': {
+        title: 'Clínics Presenciales de Aguas Abiertas y Natación | Sergi Swim Coach',
+        description:
+            'Clínics presenciales de día completo, medio día o teóricos para clubes, grupos y eventos de aguas abiertas. Técnica, táctica y ponencias con Sergi García.',
+        noscriptHtml: `
+            <h1>Clínics Presenciales de Aguas Abiertas</h1>
+            <p>Propuestas de día completo (10 horas), medio día (4 horas) o clínic teórico para grupos, clubes y eventos deportivos.</p>
+            <p><a href="/contacto">Solicitar información para clínic presencial</a></p>`,
+    },
+    'servicios/asesoramiento-entrenamiento': {
+        title: 'Asesoramiento de Entrenamiento en Aguas Abiertas | Sergi Swim Coach',
+        description:
+            'Asesorías individuales por videoconferencia (60€/h) o presenciales (100€/h) sobre técnica, planificación, material y estrategia en aguas abiertas.',
+        noscriptHtml: `
+            <h1>Asesoramiento sobre Entrenamiento</h1>
+            <p>Sesiones individuales por videoconferencia (60€/hora) o presenciales (100€/hora) para resolver dudas de técnica, planificación, nutrición y estrategia de travesías.</p>
+            <p><a href="/contacto">Reservar asesoramiento</a></p>`,
+    },
+    'servicios/informe-tecnico-y-antropometria': {
+        title: 'Informe Técnico de Natación y Antropometría | Sergi Swim Coach',
+        description:
+            'Análisis biomecánico completo de tu técnica de natación y valoración de resistencia (60€) o estudio antropométrico (60€) con Sergi García.',
+        noscriptHtml: `
+            <h1>Informe Técnico y Antropometría</h1>
+            <p>Análisis biomecánico de tu técnica con valoración de resistencia (60€/informe) y estudio de antropometría (60€/informe).</p>
+            <p><a href="/contacto">Solicitar informe técnico</a></p>`,
+    },
+    'clases-presenciales': {
+        title: 'Clases Presenciales de Natación en Cabrils y Maresme | Sergi Swim Coach',
+        description:
+            'Clases particulares de natación y aguas abiertas en piscina o mar en Cabrils, Mataró y El Maresme. Individuales (60€/60 min) y grupos de 2 a 10+ personas.',
+        noscriptHtml: `
+            <h1>Clases Presenciales de Natación y Aguas Abiertas</h1>
+            <p>Sesiones presenciales de 60 minutos en piscina o en el mar en Cabrils, Mataró y El Maresme. Desde clase individual (60€/hora) hasta grupos reducidos de 2 a 10 personas y grupos grandes.</p>
+            <p><a href="/servicios/pack-progreso-trimestral">Ver Pack Progreso Trimestral (5+1) en Piscina de Cabrils</a></p>`,
+    },
+    'sobre-mi': {
+        title: 'Sobre Sergi García · Entrenador de Aguas Abiertas | Sergi Swim Coach',
+        description:
+            'Conoce la trayectoria de Sergi García Balastegui, entrenador de natación y aguas abiertas de alto rendimiento en el Maresme (Barcelona) y entrenador de campeones de España.',
+        noscriptHtml: `
+            <h1>Sobre Sergi García Balastegui</h1>
+            <p>Entrenador de natación y aguas abiertas de alto rendimiento. Especialista en técnica, preparación de travesías y entrenamiento basado en datos.</p>`,
+    },
+    contacto: {
+        title: 'Contacto y Reserva de Entrenamientos | Sergi Swim Coach',
+        description:
+            'Contacta con Sergi García para contratar planes de entrenamiento online, clases presenciales, Pack Progreso Trimestral (5+1) en Cabrils o clínics.',
+        noscriptHtml: `
+            <h1>Contacto · Sergi Swim Coach</h1>
+            <p>Escríbenos a sergiogarciabalas@gmail.com o por WhatsApp al +34 627 767 412 para reservar tu plan de entrenamiento, clases en Cabrils o clínic presencial.</p>`,
+    },
+    blog: {
+        title: 'Blog de Natación y Aguas Abiertas | Sergi Swim Coach',
+        description:
+            'Artículos sobre técnica de crol, entrenamientos gratuitos, neopreno, ritmos de 10 km, World Ranking y preparación de travesías en aguas abiertas.',
+        noscriptHtml: `
+            <h1>Blog de Natación y Aguas Abiertas</h1>
+            <p>Consejos, análisis y entrenamientos de aguas abiertas publicados por Sergi García (Sergi Swim Coach).</p>`,
+    },
+    webinars: {
+        title: 'Plan de Entrenamiento de Fuerza y Webinars | Sergi Swim Coach',
+        description:
+            'Complementa tu natación y mejora tu rendimiento en aguas abiertas con planes de entrenamiento de fuerza (30€) y formación específica.',
+        noscriptHtml: `
+            <h1>Plan de Entrenamiento de Fuerza y Webinars</h1>
+            <p>Formación específica y planificación de fuerza orientada a nadadores de piscina y aguas abiertas.</p>`,
+    },
+};
+
+const escapeHtmlAttr = (value = '') =>
+    String(value)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+const replaceMetaTag = (html, regex, replacement) =>
+    regex.test(html) ? html.replace(regex, replacement) : html;
+
+export default async function handler(req, res) {
+    const { slug, route } = req.query;
 
     try {
-        // Hardcodeamos la URL de producción para evitar los bloqueos de Vercel SSO en los dominios de preview
-        const indexUrl = `${siteUrl}/index.html`;
-        
-        // Obtenemos el esqueleto de la página original a ciegas
+        const indexUrl = `${SITE_URL}/index.html`;
         const resp = await fetch(indexUrl);
         let html = await resp.text();
 
+        const normalizedRoute = typeof route === 'string' ? route.replace(/^\/+|\/+$/g, '') : '';
+
+        // 1. Rutas de servicios y páginas principales
+        if (normalizedRoute && STATIC_ROUTE_SEO[normalizedRoute]) {
+            const seo = STATIC_ROUTE_SEO[normalizedRoute];
+            const canonicalUrl = `${SITE_URL}/${normalizedRoute}`;
+            const safeTitle = escapeHtmlAttr(seo.title);
+            const safeDesc = escapeHtmlAttr(seo.description);
+
+            html = replaceMetaTag(html, /<title>.*?<\/title>/s, `<title>${safeTitle}</title>`);
+            html = replaceMetaTag(html, /<meta name="description" content=".*?"\s*\/?>/s, `<meta name="description" content="${safeDesc}" />`);
+            html = replaceMetaTag(html, /<link rel="canonical" href=".*?"\s*\/?>/s, `<link rel="canonical" href="${canonicalUrl}" />`);
+            html = replaceMetaTag(html, /<meta property="og:url" content=".*?"\s*\/?>/s, `<meta property="og:url" content="${canonicalUrl}" />`);
+            html = replaceMetaTag(html, /<meta property="og:title" content=".*?"\s*\/?>/s, `<meta property="og:title" content="${safeTitle}" />`);
+            html = replaceMetaTag(html, /<meta property="og:description" content=".*?"\s*\/?>/s, `<meta property="og:description" content="${safeDesc}" />`);
+            html = replaceMetaTag(html, /<meta (name|property)="twitter:url" content=".*?"\s*\/?>/s, `<meta name="twitter:url" content="${canonicalUrl}" />`);
+            html = replaceMetaTag(html, /<meta (name|property)="twitter:title" content=".*?"\s*\/?>/s, `<meta name="twitter:title" content="${safeTitle}" />`);
+            html = replaceMetaTag(html, /<meta (name|property)="twitter:description" content=".*?"\s*\/?>/s, `<meta name="twitter:description" content="${safeDesc}" />`);
+
+            if (seo.schema) {
+                html = html.replace(
+                    /<\/head>/,
+                    `  <script id="ssr-jsonld" type="application/ld+json">${JSON.stringify(seo.schema)}</script>\n  </head>`
+                );
+            }
+
+            if (seo.noscriptHtml) {
+                html = replaceMetaTag(
+                    html,
+                    /<noscript>[\s\S]*?<\/noscript>/,
+                    `<noscript>${seo.noscriptHtml}</noscript>`
+                );
+            }
+        }
+
+        // 2. Artículos del blog (/blog/:slug)
         if (slug && slug !== 'undefined' && slug !== '') {
-            // Consultar a Sanity por el Título, el Extracto y la URL Fotográfica
             const projectId = 't01yxrzf';
             const dataset = 'production';
             const query = encodeURIComponent(`*[_type == "post" && slug.current == "${slug}"][0]{
                 title,
                 excerpt,
+                publishedAt,
+                _updatedAt,
+                "authorName": author->name,
                 "imageUrl": mainImage.asset->url
             }`);
-            
+
             const sanityUrl = `https://${projectId}.api.sanity.io/v2024-01-01/data/query/${dataset}?query=${query}`;
             const sanityResp = await fetch(sanityUrl);
             const data = await sanityResp.json();
-            
+
             if (data.result) {
                 const post = data.result;
-                
-                // Reemplazamos violentamente -pero con precisión quirúrgica- las etiquetas 
-                // genéricas por las del propio artículo para el robot de WhatsApp.
-                
-                // Título y URL Canonical (CRÍTICO para Facebook y LinkedIn)
-                const articleUrl = `${siteUrl}/blog/${slug}`;
-                html = html.replace(/<link rel="canonical" href=".*?"\s*\/?>/g, `<link rel="canonical" href="${articleUrl}" />`);
-                html = html.replace(/<meta property="og:type" content=".*?"\s*\/?>/g, '<meta property="og:type" content="article" />');
-                html = html.replace(/<meta property="og:url" content=".*?"\s*\/?>/g, `<meta property="og:url" content="${articleUrl}" />`);
-                html = html.replace(/<meta property="og:site_name" content=".*?"\s*\/?>/g, `<meta property="og:site_name" content="${siteName}" />`);
-                html = html.replace(/<meta (name|property)="twitter:url" content=".*?"\s*\/?>/g, `<meta name="twitter:url" content="${articleUrl}" />`);
-                html = html.replace(/<meta (name|property)="twitter:site" content=".*?"\s*\/?>/g, '<meta name="twitter:site" content="@SergiSwimCoach" />');
-                
+                const articleUrl = `${SITE_URL}/blog/${slug}`;
+
+                html = replaceMetaTag(html, /<link rel="canonical" href=".*?"\s*\/?>/g, `<link rel="canonical" href="${articleUrl}" />`);
+                html = replaceMetaTag(html, /<meta property="og:type" content=".*?"\s*\/?>/g, '<meta property="og:type" content="article" />');
+                html = replaceMetaTag(html, /<meta property="og:url" content=".*?"\s*\/?>/g, `<meta property="og:url" content="${articleUrl}" />`);
+                html = replaceMetaTag(html, /<meta property="og:site_name" content=".*?"\s*\/?>/g, `<meta property="og:site_name" content="${SITE_NAME}" />`);
+                html = replaceMetaTag(html, /<meta (name|property)="twitter:url" content=".*?"\s*\/?>/g, `<meta name="twitter:url" content="${articleUrl}" />`);
+                html = replaceMetaTag(html, /<meta (name|property)="twitter:site" content=".*?"\s*\/?>/g, '<meta name="twitter:site" content="@SergiSwimCoach" />');
+
                 if (post.title) {
                     const safeTitle = escapeHtmlAttr(post.title);
-                    const titleWithBrand = `${safeTitle} | ${siteBrand}`;
-                    html = html.replace(/<title>.*?<\/title>/g, `<title>${titleWithBrand}</title>`);
-                    html = html.replace(/<meta property="og:title" content=".*?"\s*\/?>/g, `<meta property="og:title" content="${safeTitle}" />`);
-                    html = html.replace(/<meta (name|property)="twitter:title" content=".*?"\s*\/?>/g, `<meta name="twitter:title" content="${titleWithBrand}" />`);
-                    html = html.replace(/<meta property="og:image:alt" content=".*?"\s*\/?>/g, `<meta property="og:image:alt" content="${safeTitle} | ${siteName}" />`);
-                    html = html.replace(/<meta (name|property)="twitter:image:alt" content=".*?"\s*\/?>/g, `<meta name="twitter:image:alt" content="${safeTitle} | ${siteName}" />`);
-                    html = html.replace(/<\/head>/, `  <meta property="article:publisher" content="${siteName}" />\n  </head>`);
+                    const titleWithBrand = `${safeTitle} | ${SITE_BRAND}`;
+                    html = replaceMetaTag(html, /<title>.*?<\/title>/g, `<title>${titleWithBrand}</title>`);
+                    html = replaceMetaTag(html, /<meta property="og:title" content=".*?"\s*\/?>/g, `<meta property="og:title" content="${safeTitle}" />`);
+                    html = replaceMetaTag(html, /<meta (name|property)="twitter:title" content=".*?"\s*\/?>/g, `<meta name="twitter:title" content="${titleWithBrand}" />`);
+                    html = replaceMetaTag(html, /<meta property="og:image:alt" content=".*?"\s*\/?>/g, `<meta property="og:image:alt" content="${safeTitle} | ${SITE_NAME}" />`);
+                    html = replaceMetaTag(html, /<meta (name|property)="twitter:image:alt" content=".*?"\s*\/?>/g, `<meta name="twitter:image:alt" content="${safeTitle} | ${SITE_NAME}" />`);
+                    html = html.replace(/<\/head>/, `  <meta property="article:publisher" content="${SITE_NAME}" />\n  </head>`);
                 }
-                
-                // Descripción corta (Subtítulo en WhatsApp)
+
                 if (post.excerpt) {
-                   const safeExcerpt = escapeHtmlAttr(post.excerpt);
-                   html = html.replace(/<meta name="description" content=".*?"\s*\/?>/g, `<meta name="description" content="${safeExcerpt}" />`);
-                   html = html.replace(/<meta property="og:description" content=".*?"\s*\/?>/g, `<meta property="og:description" content="${safeExcerpt}" />`);
-                   html = html.replace(/<meta (name|property)="twitter:description" content=".*?"\s*\/?>/g, `<meta name="twitter:description" content="${safeExcerpt}" />`);
+                    const safeExcerpt = escapeHtmlAttr(post.excerpt);
+                    html = replaceMetaTag(html, /<meta name="description" content=".*?"\s*\/?>/g, `<meta name="description" content="${safeExcerpt}" />`);
+                    html = replaceMetaTag(html, /<meta property="og:description" content=".*?"\s*\/?>/g, `<meta property="og:description" content="${safeExcerpt}" />`);
+                    html = replaceMetaTag(html, /<meta (name|property)="twitter:description" content=".*?"\s*\/?>/g, `<meta name="twitter:description" content="${safeExcerpt}" />`);
                 }
-                
-                // FOTO (La joya de la corona, previsualización de imagen)
+
                 const shareImageUrl = post.imageUrl
-                    ? `${siteUrl}/og-cache/${encodeURIComponent(slug)}.jpg?v=20260402-static`
-                    : defaultOgImage;
-                const safeAlt = escapeHtmlAttr(`${post.title || siteBrand} | ${siteName}`);
-                html = html.replace(/<meta property="og:image" content=".*?"\s*\/?>/g, `<meta property="og:image" content="${shareImageUrl}" />`);
-                html = html.replace(/<meta property="og:image:alt" content=".*?"\s*\/?>/g, `<meta property="og:image:alt" content="${safeAlt}" />`);
-                html = html.replace(/<meta property="og:image:secure_url" content=".*?"\s*\/?>/g, `<meta property="og:image:secure_url" content="${shareImageUrl}" />`);
-                html = html.replace(/<meta property="og:image:type" content=".*?"\s*\/?>/g, '<meta property="og:image:type" content="image/jpeg" />');
-                html = html.replace(/<meta property="og:image:width" content=".*?"\s*\/?>/g, '<meta property="og:image:width" content="1200" />');
-                html = html.replace(/<meta property="og:image:height" content=".*?"\s*\/?>/g, '<meta property="og:image:height" content="630" />');
-                html = html.replace(/<meta (name|property)="twitter:image" content=".*?"\s*\/?>/g, `<meta name="twitter:image" content="${shareImageUrl}" />`);
-                html = html.replace(/<meta (name|property)="twitter:image:alt" content=".*?"\s*\/?>/g, `<meta name="twitter:image:alt" content="${safeAlt}" />`);
+                    ? `${SITE_URL}/og-cache/${encodeURIComponent(slug)}.jpg?v=20260402-static`
+                    : DEFAULT_OG_IMAGE;
+                const safeAlt = escapeHtmlAttr(`${post.title || SITE_BRAND} | ${SITE_NAME}`);
+                html = replaceMetaTag(html, /<meta property="og:image" content=".*?"\s*\/?>/g, `<meta property="og:image" content="${shareImageUrl}" />`);
+                html = replaceMetaTag(html, /<meta property="og:image:alt" content=".*?"\s*\/?>/g, `<meta property="og:image:alt" content="${safeAlt}" />`);
+                html = replaceMetaTag(html, /<meta property="og:image:secure_url" content=".*?"\s*\/?>/g, `<meta property="og:image:secure_url" content="${shareImageUrl}" />`);
+                html = replaceMetaTag(html, /<meta property="og:image:type" content=".*?"\s*\/?>/g, '<meta property="og:image:type" content="image/jpeg" />');
+                html = replaceMetaTag(html, /<meta property="og:image:width" content=".*?"\s*\/?>/g, '<meta property="og:image:width" content="1200" />');
+                html = replaceMetaTag(html, /<meta property="og:image:height" content=".*?"\s*\/?>/g, '<meta property="og:image:height" content="630" />');
+                html = replaceMetaTag(html, /<meta (name|property)="twitter:image" content=".*?"\s*\/?>/g, `<meta name="twitter:image" content="${shareImageUrl}" />`);
+                html = replaceMetaTag(html, /<meta (name|property)="twitter:image:alt" content=".*?"\s*\/?>/g, `<meta name="twitter:image:alt" content="${safeAlt}" />`);
+
+                const blogSchema = {
+                    '@context': 'https://schema.org',
+                    '@type': 'BlogPosting',
+                    headline: post.title || SITE_NAME,
+                    description: post.excerpt || '',
+                    image: shareImageUrl,
+                    url: articleUrl,
+                    mainEntityOfPage: articleUrl,
+                    author: {
+                        '@type': 'Person',
+                        name: post.authorName || 'Sergi García Balastegui',
+                    },
+                    publisher: { '@id': `${SITE_URL}/#organization` },
+                    ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
+                    ...(post._updatedAt ? { dateModified: post._updatedAt } : {}),
+                };
+                html = html.replace(
+                    /<\/head>/,
+                    `  <script id="ssr-jsonld" type="application/ld+json">${JSON.stringify(blogSchema)}</script>\n  </head>`
+                );
+
+                html = replaceMetaTag(
+                    html,
+                    /<noscript>[\s\S]*?<\/noscript>/,
+                    `<noscript><article><h1>${escapeHtmlAttr(post.title || '')}</h1><p>${escapeHtmlAttr(post.excerpt || '')}</p><p><a href="/servicios">Ver servicios de entrenamiento de Sergi Swim Coach</a></p></article></noscript>`
+                );
             }
         }
 
-        // Devolvemos a Vercel nuestro robot de HTML modificado para el mundo exterior.
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate');
         res.status(200).send(html);
-
     } catch (err) {
         console.error('Error in api/og:', err);
-        // Si hay cualquier error catastrófico, el usuario sigue vivo: se sirve el índice de todos modos
         res.status(500).send('Falló el renderizado dinámico del bot, pero sigues vivo.');
     }
 }

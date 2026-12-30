@@ -51,7 +51,7 @@ export const Home = () => {
 
     useSEO({
         title: 'Entrenador de Aguas Abiertas y Natación Online y en Barcelona (Maresme) | Sergi Swim Coach',
-        description: 'Entrenamiento personalizado de aguas abiertas y natación en Cabrils, Mataró y El Maresme (Barcelona) y online. Planes a medida, clases presenciales, Pack 5+1 y clínics con Sergi García.',
+        description: 'Entrenador olímpico en París 2024 y técnico en más de 5 Campeonatos del Mundo. Entrenamiento personalizado de aguas abiertas y natación para todos los niveles en Cabrils, Mataró, El Maresme y online.',
         canonical: 'https://entrenamientoaguasabiertas.com/',
         schema: homeSchema
     });
@@ -176,9 +176,30 @@ export const Home = () => {
                         <h1 className="fade-in-up delay-1" style={{ fontSize: 'clamp(2.5rem, 5.5vw, 4.25rem)', lineHeight: '1.15', marginBottom: '1.5rem', textShadow: '0 4px 20px rgba(0,0,0,0.6)' }}>
                             Entrenamiento de Aguas Abiertas <br/><span className="text-gradient">y Natación</span>
                         </h1>
-                        <p className="fade-in-up delay-2" style={{ fontSize: '1.2rem', color: '#cbd5e1', margin: '0 auto 3rem', lineHeight: '1.6', maxWidth: '650px', textShadow: '0 2px 10px rgba(0,0,0,0.4)' }}>
-                            Lleva tu natación en el mar a un nivel superior guiado por Sergi García. Planes personalizados, clínicas de tecnificación presenciales y táctica competitiva.
+                        <p className="fade-in-up delay-2" style={{ fontSize: '1.2rem', color: '#cbd5e1', margin: '0 auto 1.75rem', lineHeight: '1.6', maxWidth: '660px', textShadow: '0 2px 10px rgba(0,0,0,0.4)' }}>
+                            Metodología de entrenador olímpico en París 2024 y +5 Campeonatos del Mundo, adaptada a todos los niveles. Planes personalizados online, clases presenciales en Cabrils y El Maresme y clínics de tecnificación.
                         </p>
+
+                        <div
+                            className="fade-in-up delay-2"
+                            style={{
+                                display: 'flex',
+                                flexWrap: 'wrap',
+                                justifyContent: 'center',
+                                gap: '0.65rem',
+                                marginBottom: '2.25rem',
+                            }}
+                        >
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.4rem 0.9rem', borderRadius: '9999px', background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(255, 255, 255, 0.16)', color: '#f1f5f9', fontSize: '0.82rem', fontWeight: 600, backdropFilter: 'blur(12px)' }}>
+                                🏅 Entrenador Olímpico París 2024
+                            </span>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.4rem 0.9rem', borderRadius: '9999px', background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(255, 255, 255, 0.16)', color: '#f1f5f9', fontSize: '0.82rem', fontWeight: 600, backdropFilter: 'blur(12px)' }}>
+                                🌍 +5 Campeonatos del Mundo
+                            </span>
+                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.4rem 0.9rem', borderRadius: '9999px', background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(0, 242, 254, 0.28)', color: '#e0f7ff', fontSize: '0.82rem', fontWeight: 600, backdropFilter: 'blur(12px)' }}>
+                                🏊 Todos los niveles · Presencial y Online
+                            </span>
+                        </div>
 
                         <div className="hero-actions fade-in-up delay-3" style={{ justifyContent: 'center' }}>
                             <Link to="/contacto" className="btn btn-primary" style={{ padding: '1rem 2.2rem', fontSize: '1.05rem', textDecoration: 'none' }}>

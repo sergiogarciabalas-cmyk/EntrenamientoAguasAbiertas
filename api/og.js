@@ -7,7 +7,7 @@ const STATIC_ROUTE_SEO = {
     servicios: {
         title: 'Servicios de Entrenamiento de Natación y Aguas Abiertas | Sergi Swim Coach',
         description:
-            'Planes de entrenamiento online y mixtos, Pack Progreso Trimestral (5+1) en Cabrils, clases presenciales en el Maresme, clínics, asesoramiento e informe técnico.',
+            'Entrenador olímpico en París 2024 y +5 Campeonatos del Mundo. Planes online y mixtos, Pack Progreso Trimestral (5+1) en Cabrils, clases presenciales en el Maresme, clínics e informe técnico para todos los niveles.',
         noscriptHtml: `
             <h1>Servicios de Entrenamiento de Natación y Aguas Abiertas</h1>
             <p>Descubre todos los servicios de Sergi García (Sergi Swim Coach) para nadadores de todos los niveles, online y presencial en Cabrils, Mataró y El Maresme (Barcelona).</p>
@@ -119,7 +119,7 @@ const STATIC_ROUTE_SEO = {
     'sobre-mi': {
         title: 'Sobre Sergi García · Entrenador de Aguas Abiertas | Sergi Swim Coach',
         description:
-            'Conoce la trayectoria de Sergi García Balastegui, entrenador de natación y aguas abiertas de alto rendimiento en el Maresme (Barcelona) y entrenador de campeones de España.',
+            'Conoce la trayectoria de Sergi García Balastegui, entrenador olímpico en París 2024 y técnico en más de 5 Campeonatos del Mundo de aguas abiertas, con metodología adaptada a todos los niveles.',
         noscriptHtml: `
             <h1>Sobre Sergi García Balastegui</h1>
             <p>Entrenador de natación y aguas abiertas de alto rendimiento. Especialista en técnica, preparación de travesías y entrenamiento basado en datos.</p>`,

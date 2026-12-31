@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { client } from '../sanity';
 import { RevealOnScroll } from '../components/RevealOnScroll';
+import { Newsletter } from '../components/Newsletter';
 import { Link } from 'react-router-dom';
 import imageUrlBuilder from '@sanity/image-url';
 import he from 'he';
@@ -81,6 +82,12 @@ export const Blog = () => {
                         </p>
                     )}
                 </div>
+
+                <RevealOnScroll>
+                    <div style={{ maxWidth: '900px', margin: '0 auto', paddingBottom: '3rem' }}>
+                        <Newsletter />
+                    </div>
+                </RevealOnScroll>
             </div>
         </div>
     );

@@ -6,6 +6,7 @@ import {
 import { Link } from 'react-router-dom';
 import { client } from '../sanity';
 import { RevealOnScroll } from '../components/RevealOnScroll';
+import { Newsletter } from '../components/Newsletter';
 import { useSEO } from '../hooks/useSEO';
 
 const heroImages = [
@@ -548,6 +549,15 @@ export const Home = () => {
                             </>
                         )}
                     </div>
+                </div>
+            </section>
+
+            {/* LEAD MAGNET SECTION */}
+            <section className="section" id="guia-gratuita" style={{ paddingTop: '1rem', paddingBottom: '2rem' }}>
+                <div className="container" style={{ maxWidth: '900px' }}>
+                    <RevealOnScroll>
+                        <Newsletter />
+                    </RevealOnScroll>
                 </div>
             </section>
 

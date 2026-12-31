@@ -1,11 +1,26 @@
 {
+  "trailingSlash": false,
   "redirects": [
     { "source": "/clinics-presenciales", "destination": "/servicios/clinics-presenciales", "permanent": true },
     { "source": "/plan-entrenamiento-online-o-mixto", "destination": "/servicios/plan-entrenamiento-online-o-mixto", "permanent": true },
     { "source": "/planes-entrenamiento-en-grupo", "destination": "/servicios/planes-entrenamiento-en-grupo", "permanent": true },
     { "source": "/informe-tecnico-y-antropometria", "destination": "/servicios/informe-tecnico-y-antropometria", "permanent": true },
     { "source": "/asesoramiento-entrenamiento", "destination": "/servicios/asesoramiento-entrenamiento", "permanent": true },
-    { "source": "/pack-progreso-trimestral", "destination": "/servicios/pack-progreso-trimestral", "permanent": true }
+    { "source": "/pack-progreso-trimestral", "destination": "/servicios/pack-progreso-trimestral", "permanent": true },
+    { "source": "/about-us", "destination": "/sobre-mi", "permanent": true },
+    { "source": "/contact-us", "destination": "/contacto", "permanent": true },
+    { "source": "/services", "destination": "/servicios", "permanent": true },
+    { "source": "/servicios-sergi-swim-coach", "destination": "/servicios", "permanent": true },
+    { "source": "/privacy-policy", "destination": "/privacidad", "permanent": true },
+    { "source": "/politica-de-privacidad", "destination": "/privacidad", "permanent": true },
+    { "source": "/legal-notice", "destination": "/aviso-legal", "permanent": true },
+    { "source": "/cookie-policy", "destination": "/cookies", "permanent": true },
+    { "source": "/cookies-policy", "destination": "/cookies", "permanent": true },
+    { "source": "/politica-de-cookies", "destination": "/cookies", "permanent": true },
+    { "source": "/bienvenidos-open-water-swimmers", "destination": "/blog/bienvenidos-open-water-swimmers", "permanent": true },
+    { "source": "/category/:path*", "destination": "/blog", "permanent": true },
+    { "source": "/material-aguas-abiertas-natacion", "destination": "/blog", "permanent": true },
+    { "source": "/material-aguas-abiertas-natacion/:path*", "destination": "/blog", "permanent": true }
   ],
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/:path*" },

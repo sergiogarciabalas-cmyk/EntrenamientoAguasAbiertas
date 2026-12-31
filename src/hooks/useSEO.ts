@@ -6,10 +6,11 @@ interface SEOProps {
     canonical?: string;
     ogImage?: string;
     ogType?: string;
+    robots?: string;
     schema?: any; // Objeto de esquema JSON-LD
 }
 
-export const useSEO = ({ title, description, canonical, ogImage, ogType = 'website', schema }: SEOProps) => {
+export const useSEO = ({ title, description, canonical, ogImage, ogType = 'website', robots, schema }: SEOProps) => {
     useEffect(() => {
         // 1. Actualizar el título de la pestaña
         document.title = title;
@@ -65,6 +66,14 @@ export const useSEO = ({ title, description, canonical, ogImage, ogType = 'websi
         }
         canonicalLink.setAttribute('href', currentUrl);
 
+        // 7b. Etiqueta meta robots (evita Soft 404 y evita arrastrar noindex a otras páginas)
+        const existingRobots = document.querySelector('meta[name="robots"]');
+        if (robots) {
+            updateOrCreateMeta('robots', robots);
+        } else if (existingRobots) {
+            existingRobots.remove();
+        }
+
         // 8. Inyección de Datos Estructurados (JSON-LD)
         let scriptTag = document.getElementById('seo-jsonld') as HTMLScriptElement;
         if (schema) {
@@ -87,6 +96,12 @@ export const useSEO = ({ title, description, canonical, ogImage, ogType = 'websi
             if (currentScript) {
                 currentScript.remove();
             }
+            if (robots) {
+                const currentRobots = document.querySelector('meta[name="robots"]');
+                if (currentRobots) {
+                    currentRobots.remove();
+                }
+            }
         };
-    }, [title, description, canonical, ogImage, ogType, schema]);
+    }, [title, description, canonical, ogImage, ogType, robots, schema]);
 };

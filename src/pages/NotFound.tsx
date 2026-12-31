@@ -5,7 +5,8 @@ import { useSEO } from '../hooks/useSEO';
 export const NotFound = () => {
     useSEO({
         title: 'Página no encontrada | Sergi García',
-        description: 'Parece que hemos nadado demasiado lejos. Vuelve a la página principal de Sergi Swim Coach.'
+        description: 'Parece que hemos nadado demasiado lejos. Vuelve a la página principal de Sergi Swim Coach.',
+        robots: 'noindex, follow'
     });
 
     return (

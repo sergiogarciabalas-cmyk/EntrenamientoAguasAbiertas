@@ -25,6 +25,7 @@ const STATIC_ROUTE_SEO = {
         title: 'Pack Progreso Trimestral (5+1) · Piscina de Cabrils | Sergi García',
         description:
             'Contrata 5 sesiones presenciales de 1 hora en la piscina de Cabrils por 300€ (IVA incluido) y obtén 1 entrenamiento gratis (50€/sesión). Sin entrada del entrenador.',
+        hreflang: `<link rel="alternate" hreflang="es" href="${SITE_URL}/servicios/pack-progreso-trimestral" />\n    <link rel="alternate" hreflang="ca" href="${SITE_URL}/classes-natacio-maresme" />`,
         schema: {
             '@context': 'https://schema.org',
             '@type': 'Service',
@@ -116,6 +117,36 @@ const STATIC_ROUTE_SEO = {
             <p>Sesiones presenciales de 60 minutos en piscina o en el mar en Cabrils, Mataró y El Maresme. Desde clase individual (60€/hora) hasta grupos reducidos de 2 a 10 personas y grupos grandes.</p>
             <p><a href="/servicios/pack-progreso-trimestral">Ver Pack Progreso Trimestral (5+1) en Piscina de Cabrils</a></p>`,
     },
+    'classes-natacio-maresme': {
+        lang: 'ca',
+        title: 'Classes Particulars de Natació al Maresme i Cabrils | Sergi Swim Coach',
+        description:
+            'Classes particulars de natació per a adults i aigües obertes a Cabrils, Mataró i El Maresme amb Sergi Garcia, entrenador olímpic a París 2024. Pack Progrés Trimestral (5+1) per 300 € (50 €/sessió).',
+        hreflang: `<link rel="alternate" hreflang="ca" href="${SITE_URL}/classes-natacio-maresme" />\n    <link rel="alternate" hreflang="es" href="${SITE_URL}/servicios/pack-progreso-trimestral" />`,
+        schema: {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            inLanguage: 'ca',
+            name: 'Classes particulars de natació i aigües obertes a Cabrils, Mataró i El Maresme',
+            description:
+                'Classes particulars de natació per a adults i aigües obertes amb Sergi Garcia (entrenador olímpic a París 2024). Pack Progrés Trimestral (5+1) a la piscina de Cabrils per 300 € (50 €/sessió).',
+            provider: { '@id': `${SITE_URL}/#organization` },
+            areaServed: ['Cabrils', 'Mataró', 'Argentona', 'Vilassar de Mar', 'Premià de Mar', 'El Maresme', 'Barcelona'],
+            offers: {
+                '@type': 'Offer',
+                price: '300',
+                priceCurrency: 'EUR',
+                availability: 'https://schema.org/InStock',
+                url: `${SITE_URL}/classes-natacio-maresme`,
+            },
+        },
+        noscriptHtml: `
+            <h1>Classes Particulars de Natació al Maresme i Piscina de Cabrils</h1>
+            <p>Millora la teva tècnica de crol i prepara travessies d'aigües obertes amb Sergi Garcia, entrenador olímpic a París 2024 i +5 Campionats del Món. Tots els nivells a Cabrils, Mataró, Argentona, Vilassar, Premià i El Maresme.</p>
+            <p>Pack Progrés Trimestral (5+1) a la Piscina de Cabrils: 300 € (IVA inclòs), 6 sessions de 60 minuts (50 €/sessió), sense entrada de l'entrenador.</p>
+            <p>Tarifes classes presencials de 60 min: 1 pers 60 € · 2 pers 50 €/p · 3 pers 40 €/p · 4 pers 35 €/p · 5-10 pers 25 €/p · 11+ pers 20 €/p.</p>
+            <p><a href="/contacto?servicio=Pack+Progreso+Trimestral+(5%2B1)">Reservar classe o Pack (5+1)</a></p>`,
+    },
     'sobre-mi': {
         title: 'Sobre Sergi García · Entrenador de Aguas Abiertas | Sergi Swim Coach',
         description:
@@ -187,6 +218,12 @@ export default async function handler(req, res) {
             html = replaceMetaTag(html, /<meta (name|property)="twitter:title" content=".*?"\s*\/?>/s, `<meta name="twitter:title" content="${safeTitle}" />`);
             html = replaceMetaTag(html, /<meta (name|property)="twitter:description" content=".*?"\s*\/?>/s, `<meta name="twitter:description" content="${safeDesc}" />`);
 
+            if (seo.lang) {
+                html = replaceMetaTag(html, /<html lang="es">/, `<html lang="${seo.lang}">`);
+            }
+            if (seo.hreflang) {
+                html = html.replace(/<\/head>/, `    ${seo.hreflang}\n  </head>`);
+            }
             if (seo.schema) {
                 html = html.replace(
                     /<\/head>/,

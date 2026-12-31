@@ -14,6 +14,7 @@ import { Page } from './pages/Page.tsx'
 import { Contact } from './pages/Contact.tsx'
 import { ServiceDetail } from './pages/ServiceDetail.tsx'
 import { PackProgresoTrimestral } from './pages/PackProgresoTrimestral.tsx'
+import { ClassesNatacioMaresmeCa } from './pages/ClassesNatacioMaresmeCa.tsx'
 import { NotFound } from './pages/NotFound.tsx'
 const StudioPage = lazy(() => import('./Studio.tsx'))
 
@@ -35,6 +36,7 @@ createRoot(document.getElementById('root')!).render(
             <Route path="cookies" element={<Page fixedSlug="politica-de-cookies" />} />
             <Route path="webinars" element={<Page fixedSlug="webinars" />} />
             <Route path="clases-presenciales" element={<Page fixedSlug="clases-presenciales" />} />
+            <Route path="classes-natacio-maresme" element={<ClassesNatacioMaresmeCa />} />
             <Route path="pack-progreso-trimestral" element={<PackProgresoTrimestral />} />
 
             {/* Old WordPress root-level service routes for SEO / Backward compatibility */}

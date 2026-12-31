@@ -33,6 +33,7 @@ export const Footer = () => {
                             <li><Link to="/">Inicio</Link></li>
                             <li><Link to="/sobre-mi">Sobre mi</Link></li>
                             <li><Link to="/servicios">Servicios</Link></li>
+                            <li><Link to="/classes-natacio-maresme">Classes Natació Maresme (CAT)</Link></li>
                             <li><Link to="/blog">Blog</Link></li>
                             <li><Link to="/area-privada">Área Privada</Link></li>
                         </ul>

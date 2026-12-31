@@ -138,13 +138,18 @@ export const PackProgresoTrimestral = () => {
             <div style={{ background: 'var(--color-background-elevated)', padding: '4rem 0', marginBottom: '3rem' }}>
                 <div className="container" style={{ maxWidth: '860px' }}>
                     <RevealOnScroll>
-                        <Link
-                            to="/servicios"
-                            className="nav-link"
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.75rem' }}
-                        >
-                            <ArrowLeft size={16} /> Volver a Servicios
-                        </Link>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.75rem' }}>
+                            <Link
+                                to="/servicios"
+                                className="nav-link"
+                                style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                            >
+                                <ArrowLeft size={16} /> Volver a Servicios
+                            </Link>
+                            <Link to="/classes-natacio-maresme" className="nav-link" style={{ fontSize: '0.9rem' }}>
+                                Versió en català (Maresme) →
+                            </Link>
+                        </div>
 
                         <div style={{ marginBottom: '1.25rem' }}>
                             <span

@@ -36,6 +36,7 @@ async function generateSitemap() {
             { path: '/servicios/asesoramiento-entrenamiento', changefreq: 'weekly', priority: '0.9' },
             { path: '/servicios/informe-tecnico-y-antropometria', changefreq: 'weekly', priority: '0.9' },
             { path: '/clases-presenciales', changefreq: 'weekly', priority: '0.9' },
+            { path: '/classes-natacio-maresme', changefreq: 'weekly', priority: '0.9' },
             { path: '/sobre-mi', changefreq: 'monthly', priority: '0.8' },
             { path: '/blog', changefreq: 'weekly', priority: '0.8' },
             { path: '/contacto', changefreq: 'monthly', priority: '0.8' },

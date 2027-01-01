@@ -41,11 +41,26 @@ Nadar siempre «a sensaciones» suele llevar al mismo fallo: hacer los días sua
 3. Descansa 8–10 minutos nadando muy suave o flotando.
 4. Nada **200 m** al máximo ritmo sostenido y anota el tiempo en segundos (**T200**).
 
-Aplica la fórmula:
+Aplica la **fórmula general del CSS** (en metros por segundo):
 
-> **CSS (segundos / 100 m) = (T400 − T200) ÷ 2**
+> **CSS (m/s) = (D2 − D1) ÷ (T2 − T1)**
 
-Por ejemplo, si haces 400 m en 7:20 (440 s) y 200 m en 3:30 (210 s), tu CSS es **(440 − 210) ÷ 2 = 115 s = 1:55/100 m**.
+donde **D2** y **D1** son las dos distancias en metros (**D2 > D1**), y **T2** y **T1** son sus tiempos respectivos en segundos.
+
+Para convertirlo a ritmo cada 100 metros (lo que ves en el reloj o el cronómetro de pared):
+
+> **Ritmo CSS (s / 100 m) = 100 ÷ CSS** *(equivalente a `[(T2 − T1) ÷ (D2 − D1)] × 100`)*
+
+### ¿Se puede hacer con otras distancias?
+Sí, precisamente esa es la ventaja de usar la fórmula general. Aunque **400 m y 200 m** es la combinación más clásica en piscina (y al ser `D2 − D1 = 200 m`, se simplifica en el atajo habitual `(T400 − T200) ÷ 2`), puedes adaptar el test a tu nivel y objetivo:
+
+- **400 m y 200 m:** el test clásico más habitual en piscina.
+- **800 m y 400 m** o **1.500 m y 400 m:** muy útiles en nadadores de fondo y aguas abiertas para estimar con mayor precisión el ritmo en travesías largas.
+- **300 m y 100 m:** opción accesible para nadadores que están empezando.
+
+**Ejemplo práctico:**
+- Con **400 m en 7:20 (440 s)** y **200 m en 3:30 (210 s)**: `CSS = (400 − 200) ÷ (440 − 210) = 200 ÷ 230 = 0,87 m/s` → `Ritmo CSS = 100 ÷ 0,87 ≈ 115 s = 1:55/100 m`.
+- Con **800 m en 15:00 (900 s)** y **400 m en 7:20 (440 s)**: `CSS = (800 − 400) ÷ (900 − 440) = 400 ÷ 460 = 0,87 m/s` → exactamente el mismo ritmo: **1:55/100 m**.
 
 A partir de ahí puedes trabajar con zonas claras:
 

@@ -185,11 +185,39 @@ const body = [
     { text: 'T200', marks: ['strong'] },
     { text: ').' },
   ]),
-  makeBlock('blockquote', 'CSS (segundos / 100 m) = (T400 − T200) ÷ 2'),
+  makeBlock('blockquote', 'CSS (m/s) = (D2 − D1) ÷ (T2 − T1)   |   Ritmo CSS (s / 100 m) = 100 ÷ CSS'),
   makeParagraph([
-    { text: 'Por ejemplo, si haces 400 m en 7:20 (440 s) y 200 m en 3:30 (210 s), tu CSS es (440 − 210) ÷ 2 = ' },
+    { text: 'donde ' },
+    { text: 'D2 y D1', marks: ['strong'] },
+    { text: ' son las dos distancias en metros (D2 > D1), y ' },
+    { text: 'T2 y T1', marks: ['strong'] },
+    { text: ' sus tiempos respectivos en segundos. El ritmo por cada 100 m también equivale a [(T2 − T1) ÷ (D2 − D1)] × 100.' },
+  ]),
+  makeBlock('h3', '¿Se puede hacer con otras distancias?'),
+  makeParagraph([
+    {
+      text: 'Sí. Aunque 400 m y 200 m es el test clásico más habitual en piscina (y al ser D2 − D1 = 200 m se simplifica en el atajo (T400 − T200) ÷ 2), con la fórmula general puedes usar cualquier pareja de distancias adecuada a tu nivel y objetivo:',
+    },
+  ]),
+  makeBullet([
+    { text: '400 m y 200 m: ', marks: ['strong'] },
+    { text: 'la referencia clásica más extendida en piscina.' },
+  ]),
+  makeBullet([
+    { text: '800 m y 400 m (o 1.500 m y 400 m): ', marks: ['strong'] },
+    { text: 'muy útiles en nadadores de fondo y aguas abiertas para estimar con mayor precisión el ritmo en travesías largas.' },
+  ]),
+  makeBullet([
+    { text: '300 m y 100 m: ', marks: ['strong'] },
+    { text: 'opción más accesible para nadadores que están empezando.' },
+  ]),
+  makeParagraph([
+    { text: 'Ejemplo práctico: ', marks: ['strong'] },
+    { text: 'con 400 m en 7:20 (440 s) y 200 m en 3:30 (210 s), CSS = (400 − 200) ÷ (440 − 210) = 200 ÷ 230 = 0,87 m/s → Ritmo CSS = 100 ÷ 0,87 ≈ ' },
     { text: '115 s = 1:55/100 m', marks: ['strong'] },
-    { text: '. A partir de ahí puedes estructurar tus zonas:' },
+    { text: '. Con 800 m en 15:00 (900 s) y 400 m en 7:20 (440 s), CSS = 400 ÷ 460 = 0,87 m/s → exactamente el mismo ritmo (' },
+    { text: '1:55/100 m', marks: ['strong'] },
+    { text: '). A partir de ahí puedes estructurar tus zonas:' },
   ]),
   makeBullet([
     { text: 'Z1 · Técnica y recuperación (CSS + 12–20 s/100 m): ', marks: ['strong'] },

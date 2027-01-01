@@ -16,19 +16,25 @@ En esta guía paso a paso te explico exactamente cómo organizar tu preparación
 
 ---
 
-## ¿Cuánto tiempo y volumen semanal necesitas realmente?
+## ¿Cuánto tiempo y volumen necesitas según tu nivel y edad?
 
-Antes de fijar sesiones, necesitas una perspectiva realista de la carga que exige cada distancia. No hace falta entrenar como un olímpico para terminar con solvencia y buenas sensaciones, pero sí respetar una progresión lógica:
+No existe un volumen único válido para todos los nadadores: los metros por sesión y por semana cambian por completo según tu **nivel competitivo**, tu **edad y capacidad de recuperación**, tu **base técnica** y el tiempo real que puedas dedicar a entrenar.
 
-| Parámetro | Travesía de 5 km | Travesía de 10 km |
-|---|---|---|
-| **Tiempo de preparación recomendado** | 8 – 12 semanas | 14 – 20 semanas |
-| **Sesiones por semana** | 3 – 4 sesiones | 4 – 5 sesiones |
-| **Volumen semanal habitual** | 7.000 – 10.000 m | 12.000 – 18.000 m |
-| **Tirada larga clave (en piscina o mar)** | 3.000 – 4.000 m | 5.000 – 7.000 m |
-| **Frecuencia de agua abierta** | 1 vez cada 1–2 semanas | 1 vez por semana (fase específica) |
+Para ponerlo en perspectiva: un **nadador profesional de aguas abiertas** realiza de media unas **9–11 sesiones semanales de 6.000 a 8.000 m (60–80+ km/semana)** con dobles sesiones, trabajo específico de fuerza y control fisiológico constante. En cambio, un nadador **amateur o máster** que compagina la piscina con el trabajo y la familia trabaja con volúmenes mucho menores, muy distintos además según si su objetivo es **terminar disfrutando** o **competir por marca en su grupo de edad**:
 
-*Nota importante:* si tu agenda solo te permite 3 sesiones a la semana para un 5 km (o 4 para un 10 km), no pasa nada. **La consistencia durante 12–16 semanas vence siempre a una semana perfecta seguida de dos paradas.**
+| Perfil de nadador | Distancia | Preparación | Sesiones / sem | Media / sesión | Volumen semanal | Tirada larga clave |
+|---|---|---|---|---|---|---|
+| **Amateur / Finisher** *(terminar con solvencia)* | **5 km** | 8 – 12 sem | 3 – 4 | 2.500 – 3.500 m | 8.000 – 13.000 m | 3.500 – 4.500 m |
+| **Amateur / Finisher** *(terminar con solvencia)* | **10 km** | 14 – 20 sem | 4 – 5 | 3.000 – 4.500 m | 14.000 – 22.000 m | 5.000 – 7.000 m |
+| **Máster competitivo / Avanzado** *(marca / podio categoría)* | **5 km** | 10 – 14 sem | 4 – 5 | 3.500 – 4.500 m | 15.000 – 22.000 m | 4.500 – 5.500 m |
+| **Máster competitivo / Avanzado** *(marca / podio categoría)* | **10 km** | 16 – 24 sem | 5 – 6 | 4.000 – 5.500 m | 22.000 – 32.000 m | 7.000 – 9.000 m |
+| **Élite / Profesional** *(nacionales, mundiales y JJOO)* | **5 y 10 km** | Temporada completa | 9 – 11 | 6.000 – 8.000 m | 60.000 – 80.000+ m | Sesiones dobles y test específicos |
+
+### ¿Para quién está pensada esta guía? (y el papel de la edad)
+- **Edad y recuperación:** en nadadores jóvenes o con pasado competitivo reciente, el cuerpo asimila con más rapidez un volumen alto y sesiones exigentes seguidas. En nadadores máster (+40 / +50 años), **la salud del hombro, la eficiencia técnica y respetar la recuperación entre días intensos** pesan mucho más que perseguir metros por inercia.
+- **Enfoque práctico de los siguientes pasos:** las pautas que siguen (Test CSS, 4 sesiones clave, adaptación al mar y nutrición) están pensadas como **base orientativa para nadadores amateurs y máster** que entrenan entre **3 y 6 días por semana**. Si compites por puestos de podio, preparas campeonatos o buscas alto rendimiento, necesitas una planificación 100 % individualizada.
+
+*Nota importante:* si tu agenda solo te permite 3 sesiones semanales para un 5 km (o 4 para un 10 km), no pasa nada. **La consistencia durante meses vence siempre a una semana perfecta seguida de dos paradas.**
 
 ---
 

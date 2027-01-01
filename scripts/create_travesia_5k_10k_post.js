@@ -84,42 +84,68 @@ const makeLinkDef = (key, href) => ({
   href,
 });
 
-const comparisonTableHtml = `<table style="border-collapse: collapse; width: 100%; margin: 1.5rem 0;">
+const comparisonTableHtml = `<div style="overflow-x: auto; margin: 1.5rem 0;">
+<table style="border-collapse: collapse; width: 100%; min-width: 640px; font-size: 0.92rem;">
   <thead>
     <tr>
-      <th style="text-align: left; padding: 0.75rem; border-bottom: 2px solid #00f2fe;">Parámetro</th>
-      <th style="text-align: center; padding: 0.75rem; border-bottom: 2px solid #00f2fe;">Travesía de 5 km</th>
-      <th style="text-align: center; padding: 0.75rem; border-bottom: 2px solid #00f2fe;">Travesía de 10 km</th>
+      <th style="text-align: left; padding: 0.7rem; border-bottom: 2px solid #00f2fe;">Perfil de nadador</th>
+      <th style="text-align: center; padding: 0.7rem; border-bottom: 2px solid #00f2fe;">Dist.</th>
+      <th style="text-align: center; padding: 0.7rem; border-bottom: 2px solid #00f2fe;">Preparación</th>
+      <th style="text-align: center; padding: 0.7rem; border-bottom: 2px solid #00f2fe;">Sesiones/sem</th>
+      <th style="text-align: center; padding: 0.7rem; border-bottom: 2px solid #00f2fe;">Media/sesión</th>
+      <th style="text-align: center; padding: 0.7rem; border-bottom: 2px solid #00f2fe;">Volumen/sem</th>
+      <th style="text-align: center; padding: 0.7rem; border-bottom: 2px solid #00f2fe;">Tirada larga</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td style="padding: 0.7rem; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Tiempo de preparación recomendado</strong></td>
-      <td style="padding: 0.7rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">8 – 12 semanas</td>
-      <td style="padding: 0.7rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">14 – 20 semanas</td>
+      <td style="padding: 0.65rem; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Amateur / Finisher</strong><br/><span style="font-size:0.8rem;opacity:0.75;">Terminar con solvencia</span></td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>5 km</strong></td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">8–12 sem</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">3–4</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">2.500–3.500 m</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">8.000–13.000 m</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">3.500–4.500 m</td>
     </tr>
     <tr>
-      <td style="padding: 0.7rem; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Sesiones por semana</strong></td>
-      <td style="padding: 0.7rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">3 – 4 sesiones</td>
-      <td style="padding: 0.7rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">4 – 5 sesiones</td>
+      <td style="padding: 0.65rem; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Amateur / Finisher</strong><br/><span style="font-size:0.8rem;opacity:0.75;">Terminar con solvencia</span></td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>10 km</strong></td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">14–20 sem</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">4–5</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">3.000–4.500 m</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">14.000–22.000 m</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">5.000–7.000 m</td>
     </tr>
     <tr>
-      <td style="padding: 0.7rem; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Volumen semanal habitual</strong></td>
-      <td style="padding: 0.7rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">7.000 – 10.000 m</td>
-      <td style="padding: 0.7rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">12.000 – 18.000 m</td>
+      <td style="padding: 0.65rem; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Máster competitivo / Avanzado</strong><br/><span style="font-size:0.8rem;opacity:0.75;">Marca o podio categoría</span></td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>5 km</strong></td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">10–14 sem</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">4–5</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">3.500–4.500 m</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">15.000–22.000 m</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">4.500–5.500 m</td>
     </tr>
     <tr>
-      <td style="padding: 0.7rem; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Tirada larga clave</strong></td>
-      <td style="padding: 0.7rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">3.000 – 4.000 m</td>
-      <td style="padding: 0.7rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">5.000 – 7.000 m</td>
+      <td style="padding: 0.65rem; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>Máster competitivo / Avanzado</strong><br/><span style="font-size:0.8rem;opacity:0.75;">Marca o podio categoría</span></td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);"><strong>10 km</strong></td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">16–24 sem</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">5–6</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">4.000–5.500 m</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">22.000–32.000 m</td>
+      <td style="padding: 0.65rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">7.000–9.000 m</td>
     </tr>
-    <tr>
-      <td style="padding: 0.7rem;"><strong>Frecuencia en aguas abiertas</strong></td>
-      <td style="padding: 0.7rem; text-align: center;">1 vez cada 1–2 semanas</td>
-      <td style="padding: 0.7rem; text-align: center;">1 vez/semana (fase específica)</td>
+    <tr style="background: rgba(0, 242, 254, 0.06);">
+      <td style="padding: 0.65rem;"><strong>Élite / Profesional</strong><br/><span style="font-size:0.8rem;opacity:0.75;">Nacionales, mundiales y JJOO</span></td>
+      <td style="padding: 0.65rem; text-align: center;"><strong>5 y 10 km</strong></td>
+      <td style="padding: 0.65rem; text-align: center;">Temporada completa</td>
+      <td style="padding: 0.65rem; text-align: center;">9–11</td>
+      <td style="padding: 0.65rem; text-align: center;">6.000–8.000 m</td>
+      <td style="padding: 0.65rem; text-align: center;">60.000–80.000+ m</td>
+      <td style="padding: 0.65rem; text-align: center;">Sesiones dobles y test</td>
     </tr>
   </tbody>
-</table>`;
+</table>
+</div>`;
 
 const body = [
   makeParagraph([
@@ -144,20 +170,38 @@ const body = [
     },
   ]),
 
-  makeBlock('h2', '¿Cuánto tiempo y volumen semanal necesitas realmente?'),
+  makeBlock('h2', '¿Cuánto tiempo y volumen necesitas según tu nivel y edad?'),
   makeParagraph([
-    {
-      text: 'Antes de fijar sesiones, necesitas una perspectiva realista de la carga que exige cada distancia. No hace falta entrenar como un olímpico para terminar con solvencia y buenas sensaciones, pero sí respetar una progresión lógica:',
-    },
+    { text: 'No existe un volumen único válido para todos los nadadores: los metros por sesión y por semana cambian por completo según tu ' },
+    { text: 'nivel competitivo, tu edad y capacidad de recuperación, tu base técnica', marks: ['strong'] },
+    { text: ' y el tiempo real que puedas dedicar a entrenar.' },
+  ]),
+  makeParagraph([
+    { text: 'Para ponerlo en perspectiva: un ' },
+    { text: 'nadador profesional de aguas abiertas', marks: ['strong'] },
+    { text: ' realiza de media unas ' },
+    { text: '9–11 sesiones semanales de 6.000 a 8.000 m (60–80+ km/semana)', marks: ['strong'] },
+    { text: ' con dobles sesiones, fuerza específica y control fisiológico. En cambio, un nadador ' },
+    { text: 'amateur o máster', marks: ['strong'] },
+    { text: ' que compagina piscina con trabajo y familia mueve volúmenes mucho menores, adaptados a si busca terminar disfrutando o competir por marca en su categoría:' },
   ]),
   {
     _key: nextKey('html'),
     _type: 'htmlBlock',
     html: comparisonTableHtml,
   },
+  makeBlock('h3', '¿Para quién está pensada esta guía? (y el papel de la edad)'),
+  makeBullet([
+    { text: 'Edad y recuperación: ', marks: ['strong'] },
+    { text: 'en nadadores jóvenes o con pasado competitivo reciente se asimila mejor un volumen alto y días intensos seguidos. En nadadores máster (+40 / +50 años), la salud del hombro, la eficiencia técnica y respetar la recuperación pesan más que acumular metros por inercia.' },
+  ]),
+  makeBullet([
+    { text: 'Enfoque práctico de esta guía: ', marks: ['strong'] },
+    { text: 'los pasos que siguen están pensados principalmente como base orientativa para nadadores amateurs y máster que entrenan entre 3 y 6 días por semana. Si buscas marcas exigentes, podio o alto rendimiento, necesitas una planificación 100 % individualizada.' },
+  ]),
   makeParagraph([
     {
-      text: 'Si tu agenda solo te permite 3 sesiones a la semana para un 5 km (o 4 para un 10 km), no pasa nada: la consistencia durante 12–16 semanas vence siempre a una semana perfecta seguida de dos paradas.',
+      text: 'Si tu agenda solo te permite 3 sesiones semanales para un 5 km (o 4 para un 10 km), no pasa nada: la consistencia durante meses vence siempre a una semana perfecta seguida de dos paradas.',
     },
   ]),
 

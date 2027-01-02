@@ -1,6 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
-    Waves, ArrowRight,
+    Waves, ArrowRight, Check,
     Users, MapPin, MessageCircle, Youtube, Activity, CalendarCheck, FileDown
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -8,6 +8,16 @@ import { client } from '../sanity';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 import { Newsletter } from '../components/Newsletter';
 import { useSEO } from '../hooks/useSEO';
+import { DIGITAL_PRODUCTS } from '../config/products';
+
+type GoalId = 'online' | 'presencial' | 'pdf' | 'swimtific';
+
+const HERO_GOALS: { id: GoalId; label: string }[] = [
+    { id: 'online', label: 'Entrenador personal online' },
+    { id: 'presencial', label: 'Clases en Cabrils / Maresme' },
+    { id: 'pdf', label: 'Travesía 3K–5K por mi cuenta' },
+    { id: 'swimtific', label: 'Analizar mis datos de reloj' },
+];
 
 const heroImages = [
     '/carrusel-1.jpg',
@@ -66,9 +76,69 @@ export const Home = () => {
     const [servicesData, setServicesData] = useState([]);
     const [testimonialsData, setTestimonialsData] = useState([]);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [selectedGoal, setSelectedGoal] = useState<GoalId>('online');
+    const dockRef = useRef<HTMLDivElement | null>(null);
     
     // State to track which images failed to load, avoiding unsafe manual DOM mutations
     const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+    const handleSelectGoal = (goalId: GoalId) => {
+        setSelectedGoal(goalId);
+        const track = dockRef.current;
+        if (!track || track.scrollWidth <= track.clientWidth) return;
+        const card = track.querySelector<HTMLElement>(`[data-goal-card="${goalId}"]`);
+        if (!card) return;
+        const targetLeft = card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollTo({ left: Math.max(0, targetLeft), behavior: reducedMotion ? 'auto' : 'smooth' });
+    };
+
+    const heroProducts = [
+        {
+            id: 'online' as GoalId,
+            badge: 'MÁS POPULAR',
+            title: 'Plan Online Individualizado',
+            price: 'Desde 60 €/mes',
+            desc: 'Seguimiento 1 a 1 adaptado a tus horarios, nivel y objetivo + app.',
+            cta: 'Ver plan online',
+            href: '/servicios/plan-entrenamiento-online-o-mixto',
+            external: false,
+            icon: <Users size={18} />,
+        },
+        {
+            id: 'presencial' as GoalId,
+            badge: '1 SESIÓN GRATIS',
+            title: 'Pack Presencial (5+1)',
+            price: '300 € · 50 €/sesión',
+            desc: '6 sesiones de 1 h en Piscina de Cabrils. Sin entrada del entrenador.',
+            cta: 'Ver pack 5+1',
+            href: '/servicios/pack-progreso-trimestral',
+            external: false,
+            icon: <CalendarCheck size={18} />,
+        },
+        {
+            id: 'pdf' as GoalId,
+            badge: 'NUEVO · PDF',
+            title: 'Plan 12 Semanas 3K–5K',
+            price: `${DIGITAL_PRODUCTS.plan12Semanas3k5k.price} € pago único`,
+            desc: '36 sesiones descargables (121.500 m) con test CSS y vídeos técnicos.',
+            cta: 'Ver plan PDF',
+            href: '/servicios/plan-12-semanas-3k-5k',
+            external: false,
+            icon: <FileDown size={18} />,
+        },
+        {
+            id: 'swimtific' as GoalId,
+            badge: '14 DÍAS GRATIS',
+            title: 'App Swimtific',
+            price: 'Prueba gratuita',
+            desc: 'Conecta Garmin, Polar o Strava y analiza tu carga y progreso.',
+            cta: 'Probar Swimtific',
+            href: 'https://swimtific.com',
+            external: true,
+            icon: <Activity size={18} />,
+        },
+    ];
 
     // Carousel interval loop
     useEffect(() => {
@@ -137,81 +207,111 @@ export const Home = () => {
                     }}
                 ></div>
                 
-                <div className="container hero-grid" style={{ zIndex: 2, position: 'relative', gridTemplateColumns: '1fr', textAlign: 'center', margin: '0 auto', maxWidth: '800px', padding: '8rem 2rem 3rem' }}>
+                <div className="hero-cro-container">
                     <div className="hero-content">
-                        <a 
-                            href="https://swimtific.com" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="hero-announcement-badge fade-in-up"
-                            style={{
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '0.65rem',
-                                background: 'rgba(15, 23, 42, 0.75)',
-                                border: '1px solid rgba(0, 242, 254, 0.35)',
-                                padding: '0.45rem 1.1rem',
-                                borderRadius: '9999px',
-                                color: '#ffffff',
-                                fontSize: '0.85rem',
-                                fontWeight: 600,
-                                textDecoration: 'none',
-                                marginBottom: '2rem',
-                                boxShadow: '0 8px 25px -5px rgba(0, 242, 254, 0.25)',
-                                backdropFilter: 'blur(16px)',
-                                transition: 'all 0.3s ease',
-                                cursor: 'pointer'
-                            }}
-                        >
-                            <span style={{ 
-                                background: 'linear-gradient(135deg, #00f2fe 0%, #4facfe 100%)', 
-                                color: '#020617', 
-                                padding: '0.2rem 0.6rem', 
-                                borderRadius: '9999px', 
-                                fontSize: '0.7rem', 
-                                fontWeight: 800,
-                                letterSpacing: '0.05em'
-                            }}>
-                                NUEVO
-                            </span>
-                            <span style={{ color: '#e2e8f0' }}>
-                                🚀 App Swimtific · <strong>14 días de prueba gratis</strong>
-                            </span>
-                            <ArrowRight size={14} color="#00f2fe" style={{ marginLeft: '2px' }} />
-                        </a>
-
-                        <h1 className="fade-in-up delay-1" style={{ fontSize: 'clamp(2.5rem, 5.5vw, 4.25rem)', lineHeight: '1.15', marginBottom: '1.5rem', textShadow: '0 4px 20px rgba(0,0,0,0.6)' }}>
-                            Entrenamiento de Aguas Abiertas <br/><span className="text-gradient">y Natación</span>
-                        </h1>
-                        <p className="fade-in-up delay-2" style={{ fontSize: '1.2rem', color: '#cbd5e1', margin: '0 auto 1.75rem', lineHeight: '1.6', maxWidth: '660px', textShadow: '0 2px 10px rgba(0,0,0,0.4)' }}>
-                            Metodología de entrenador olímpico en París 2024 y +5 Campeonatos del Mundo, adaptada a todos los niveles. Planes personalizados online, clases presenciales en Cabrils y El Maresme y clínics de tecnificación.
-                        </p>
-
-                        <div
-                            className="fade-in-up delay-2"
-                            style={{
-                                display: 'flex',
-                                flexWrap: 'wrap',
-                                justifyContent: 'center',
-                                gap: '0.65rem',
-                                marginBottom: '2.25rem',
-                            }}
-                        >
-                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.4rem 0.9rem', borderRadius: '9999px', background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(255, 255, 255, 0.16)', color: '#f1f5f9', fontSize: '0.82rem', fontWeight: 600, backdropFilter: 'blur(12px)' }}>
-                                🏅 Entrenador Olímpico París 2024
-                            </span>
-                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.4rem 0.9rem', borderRadius: '9999px', background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(255, 255, 255, 0.16)', color: '#f1f5f9', fontSize: '0.82rem', fontWeight: 600, backdropFilter: 'blur(12px)' }}>
-                                🌍 +5 Campeonatos del Mundo
-                            </span>
-                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.4rem 0.9rem', borderRadius: '9999px', background: 'rgba(15, 23, 42, 0.72)', border: '1px solid rgba(0, 242, 254, 0.28)', color: '#e0f7ff', fontSize: '0.82rem', fontWeight: 600, backdropFilter: 'blur(12px)' }}>
-                                🏊 Todos los niveles · Presencial y Online
-                            </span>
+                        <div className="hero-cred-row fade-in-up">
+                            <span className="hero-cred-pill">🏅 Entrenador Olímpico París 2024</span>
+                            <span className="hero-cred-pill">🌍 +5 Campeonatos del Mundo</span>
+                            <span className="hero-cred-pill accent">🏊 Todos los niveles · Presencial y Online</span>
                         </div>
 
-                        <div className="hero-actions fade-in-up delay-3" style={{ justifyContent: 'center' }}>
-                            <Link to="/contacto" className="btn btn-primary" style={{ padding: '1rem 2.2rem', fontSize: '1.05rem', textDecoration: 'none' }}>
-                                Empieza hoy <ArrowRight size={18} />
-                            </Link>
+                        <h1 className="fade-in-up delay-1" style={{ fontSize: 'clamp(2.15rem, 4.6vw, 3.65rem)', lineHeight: '1.1', marginBottom: '0.85rem', textShadow: '0 4px 20px rgba(0,0,0,0.6)' }}>
+                            Entrenamiento de Aguas Abiertas <span className="text-gradient">y Natación</span>
+                        </h1>
+                        <p className="fade-in-up delay-2" style={{ fontSize: '1.04rem', color: '#cbd5e1', margin: '0 auto', lineHeight: '1.5', maxWidth: '680px', textShadow: '0 2px 10px rgba(0,0,0,0.45)' }}>
+                            Metodología de alto rendimiento adaptada a tu nivel en Cabrils, El Maresme y online. Elige cómo quieres empezar hoy:
+                        </p>
+
+                        <div className="hero-goal-section fade-in-up delay-2">
+                            <div className="hero-goal-label" id="hero-goal-heading">
+                                ¿Cuál es tu objetivo hoy?
+                            </div>
+                            <div className="hero-goal-selector" role="group" aria-labelledby="hero-goal-heading">
+                                {HERO_GOALS.map((goal) => {
+                                    const active = selectedGoal === goal.id;
+                                    return (
+                                        <button
+                                            key={goal.id}
+                                            type="button"
+                                            className="hero-goal-pill"
+                                            aria-pressed={active}
+                                            onClick={() => handleSelectGoal(goal.id)}
+                                        >
+                                            {active && <Check size={14} strokeWidth={3} aria-hidden="true" />}
+                                            <span>{goal.label}</span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            <div
+                                ref={dockRef}
+                                className="hero-products-dock"
+                                role="region"
+                                aria-roledescription="carrusel"
+                                aria-label="Productos destacados"
+                            >
+                                {heroProducts.map((product, index) => {
+                                    const highlighted = selectedGoal === product.id;
+                                    const cardClass = `hero-product-card${highlighted ? ' is-highlighted' : ''}`;
+                                    const content = (
+                                        <>
+                                            <div className="hero-product-card-top">
+                                                <span className="hero-product-icon" aria-hidden="true">
+                                                    {product.icon}
+                                                </span>
+                                                <span className="hero-product-badge">
+                                                    {product.badge}
+                                                </span>
+                                            </div>
+                                            <h3 className="hero-product-title">{product.title}</h3>
+                                            <div className="hero-product-price">{product.price}</div>
+                                            <p className="hero-product-desc">{product.desc}</p>
+                                            <span className="hero-product-cta">
+                                                {product.cta} <ArrowRight size={15} aria-hidden="true" />
+                                            </span>
+                                        </>
+                                    );
+
+                                    if (product.external) {
+                                        return (
+                                            <a
+                                                key={product.id}
+                                                href={product.href}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className={cardClass}
+                                                data-goal-card={product.id}
+                                                role="group"
+                                                aria-roledescription="diapositiva"
+                                                aria-label={`${index + 1} de ${heroProducts.length}: ${product.title}`}
+                                            >
+                                                {content}
+                                            </a>
+                                        );
+                                    }
+
+                                    return (
+                                        <Link
+                                            key={product.id}
+                                            to={product.href}
+                                            className={cardClass}
+                                            data-goal-card={product.id}
+                                            role="group"
+                                            aria-roledescription="diapositiva"
+                                            aria-label={`${index + 1} de ${heroProducts.length}: ${product.title}`}
+                                        >
+                                            {content}
+                                        </Link>
+                                    );
+                                })}
+                            </div>
+
+                            <div className="hero-secondary-row">
+                                <Link to="/contacto" className="hero-secondary-link">
+                                    ¿No sabes cuál encaja contigo? Escríbeme y te ayudo <ArrowRight size={14} aria-hidden="true" />
+                                </Link>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -71,7 +71,11 @@ export default async function handler(req, res) {
         return;
     }
 
-    if (session.payment_status !== 'paid') {
+    const isPaidOrFreeCompleted =
+        session.payment_status === 'paid' ||
+        (session.payment_status === 'no_payment_required' && session.status === 'complete');
+
+    if (!isPaidOrFreeCompleted) {
         res.status(403).json({ valid: false, reason: 'unpaid' });
         return;
     }

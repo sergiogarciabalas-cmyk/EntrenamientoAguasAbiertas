@@ -118,15 +118,15 @@ const FAQS = [
     },
     {
         question: '¿En qué se diferencia del Plan Online Individualizado (60 €/mes)?',
-        answer: 'Este PDF de 12 semanas es un programa autoguiado de pago único (39 €, es decir, 1,08 €/sesión), sin seguimiento semanal ni ajustes personalizados. El Plan Online Individualizado (60 €/mes) incluye planificación 100 % adaptada a tus horarios y nivel, feedback continuo y seguimiento directo en Swimtific. Además, con la compra de este plan recibes el código PLAN3K5K con 15 € de descuento en tu primer mes si decides dar el salto.',
+        answer: 'Este PDF de 12 semanas es un programa autoguiado de pago único (59 €, es decir, 1,64 €/sesión), sin seguimiento semanal ni ajustes personalizados. El Plan Online Individualizado (60 €/mes) incluye planificación 100 % adaptada a tus horarios y nivel, feedback continuo y seguimiento directo en Swimtific. Además, con la compra de este plan recibes el código PLAN3K5K con 15 € de descuento en tu primer mes si decides dar el salto.',
     },
 ];
 
 const CONTACT_URL = '/contacto?servicio=Plan+12+Semanas+3K-5K+(PDF)';
 const WHATSAPP_URL =
-    'https://wa.me/34627767412?text=Hola%20Sergi%2C%20tengo%20una%20duda%20sobre%20el%20Plan%20de%2012%20Semanas%203K-5K%20(PDF%2039%E2%82%AC).';
+    'https://wa.me/34627767412?text=Hola%20Sergi%2C%20tengo%20una%20duda%20sobre%20el%20Plan%20de%2012%20Semanas%203K-5K%20(PDF%2059%E2%82%AC).';
 
-const BuyButton = ({ label = 'Comprar Plan · 39 €', fullWidth = false }: { label?: string; fullWidth?: boolean }) => {
+const BuyButton = ({ label = 'Comprar Plan · 59 €', fullWidth = false }: { label?: string; fullWidth?: boolean }) => {
     const paymentLink = DIGITAL_PRODUCTS.plan12Semanas3k5k.stripePaymentLink;
     const style = fullWidth ? { width: '100%', gap: '0.5rem' } : { gap: '0.5rem' };
 
@@ -163,14 +163,14 @@ export const Plan12Semanas3k5k = () => {
                 '@type': 'Product',
                 name: 'Plan Entrenamiento Aguas Abiertas 12 Semanas (3K–5K) · PDF',
                 description:
-                    'Descarga el plan completo de 12 semanas (36 sesiones, 121.500 m) para preparar travesías de 3K a 5K. Incluye test CSS, zonas de intensidad, glosario y vídeos técnicos. Pago único 39€.',
+                    'Descarga el plan completo de 12 semanas (36 sesiones, 121.500 m) para preparar travesías de 3K a 5K. Incluye test CSS, zonas de intensidad, glosario y vídeos técnicos. Pago único 59€.',
                 brand: {
                     '@type': 'Brand',
                     name: 'Sergi Swim Coach',
                 },
                 offers: {
                     '@type': 'Offer',
-                    price: '39',
+                    price: '59',
                     priceCurrency: 'EUR',
                     availability: 'https://schema.org/InStock',
                     url: 'https://entrenamientoaguasabiertas.com/servicios/plan-12-semanas-3k-5k',
@@ -193,7 +193,7 @@ export const Plan12Semanas3k5k = () => {
     useSEO({
         title: 'Plan Entrenamiento Aguas Abiertas 12 Semanas (3K–5K) · PDF | Sergi Swim Coach',
         description:
-            'Descarga el plan completo de 12 semanas (36 sesiones, 121.500 m) para preparar travesías de 3K a 5K. Incluye test CSS, zonas de intensidad, glosario y vídeos técnicos. Pago único 39€.',
+            'Descarga el plan completo de 12 semanas (36 sesiones, 121.500 m) para preparar travesías de 3K a 5K. Incluye test CSS, zonas de intensidad, glosario y vídeos técnicos. Pago único 59€.',
         canonical: 'https://entrenamientoaguasabiertas.com/servicios/plan-12-semanas-3k-5k',
         schema: productSchema,
     });
@@ -257,11 +257,11 @@ export const Plan12Semanas3k5k = () => {
                             }}
                         >
                             <Tag size={19} />
-                            <span>39 € (IVA incluido)</span>
+                            <span>59 € (IVA incluido)</span>
                             <span style={{ opacity: 0.6 }}>·</span>
                             <span style={{ color: '#e2e8f0', fontWeight: 500, fontSize: '0.98rem' }}>Pago único</span>
                             <span style={{ opacity: 0.6 }}>·</span>
-                            <span style={{ color: '#00f2fe', fontWeight: 700, fontSize: '0.98rem' }}>1,08 €/sesión</span>
+                            <span style={{ color: '#00f2fe', fontWeight: 700, fontSize: '0.98rem' }}>1,64 €/sesión</span>
                         </div>
 
                         <p style={{ fontSize: '1.12rem', color: 'var(--color-text-muted)', lineHeight: 1.65, maxWidth: '740px' }}>
@@ -271,7 +271,7 @@ export const Plan12Semanas3k5k = () => {
                         </p>
 
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', marginTop: '2rem' }}>
-                            <BuyButton label="Comprar Plan · 39 €" />
+                            <BuyButton label="Comprar Plan · 59 €" />
                             <a
                                 href={WHATSAPP_URL}
                                 target="_blank"
@@ -354,7 +354,7 @@ export const Plan12Semanas3k5k = () => {
                             }}
                         >
                             <Tag size={22} color="#00f2fe" style={{ marginBottom: '0.5rem' }} />
-                            <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#00f2fe' }}>39 €</div>
+                            <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#00f2fe' }}>59 €</div>
                             <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.07em', color: 'var(--color-text-muted)', marginTop: '0.2rem' }}>
                                 Pago único · Sin cuotas
                             </div>
@@ -508,7 +508,7 @@ export const Plan12Semanas3k5k = () => {
                             <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem', color: 'var(--color-text-muted)', lineHeight: 1.55, fontSize: '0.94rem' }}>
                                 <li>• Ya nadas 1.500–2.000 m seguidos y preparas una travesía de 3K a 5K.</li>
                                 <li>• Quieres entrenar 3 días/semana con estructura real y sin improvisar.</li>
-                                <li>• Prefieres pagar una sola vez (39 €) e ir a tu ritmo desde el móvil o impreso.</li>
+                                <li>• Prefieres pagar una sola vez (59 €) e ir a tu ritmo desde el móvil o impreso.</li>
                                 <li>• Buscas aprender a usar tus zonas de intensidad (AEL, AEM, UAN, AEI) con tu CSS.</li>
                             </ul>
                         </div>
@@ -559,7 +559,7 @@ export const Plan12Semanas3k5k = () => {
                                 </div>
                                 <h3 style={{ fontSize: '1.08rem', marginBottom: '0.45rem', color: '#ffffff' }}>Pago seguro con Stripe</h3>
                                 <p style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', lineHeight: 1.55, margin: 0 }}>
-                                    Abona 39 € (pago único, IVA incluido) con tarjeta, Apple Pay o Google Pay mediante pasarela cifrada Stripe.
+                                    Abona 59 € (pago único, IVA incluido) con tarjeta, Apple Pay o Google Pay mediante pasarela cifrada Stripe.
                                 </p>
                             </div>
 
@@ -648,10 +648,10 @@ export const Plan12Semanas3k5k = () => {
                             Empieza hoy tu preparación de <span className="text-gradient">12 semanas (3K–5K)</span>
                         </h2>
                         <p style={{ marginBottom: '2rem', color: 'var(--color-text-muted)', fontSize: '1.05rem', maxWidth: '600px', margin: '0 auto 2rem', lineHeight: 1.6 }}>
-                            36 sesiones estructuradas, test CSS, glosario técnico y cupón de 15 € para seguimiento personalizado por solo <strong style={{ color: '#ffffff' }}>39 € (pago único)</strong>.
+                            36 sesiones estructuradas, test CSS, glosario técnico y cupón de 15 € para seguimiento personalizado por solo <strong style={{ color: '#ffffff' }}>59 € (pago único)</strong>.
                         </p>
                         <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-                            <BuyButton label="Comprar Plan · 39 € (Pago único)" />
+                            <BuyButton label="Comprar Plan · 59 € (Pago único)" />
                             <a
                                 href={WHATSAPP_URL}
                                 target="_blank"

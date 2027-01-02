@@ -15,7 +15,7 @@ export const DIGITAL_PRODUCTS: Record<'plan12Semanas3k5k', DigitalProductConfig>
     plan12Semanas3k5k: {
         id: 'plan-12-semanas-3k-5k',
         name: 'Plan Entrenamiento Aguas Abiertas · 12 Semanas (3K–5K)',
-        price: 39,
+        price: 59,
         currency: 'EUR',
         stripePaymentLink: (import.meta.env.VITE_STRIPE_PLAN_3K5K_URL || '').trim(),
     },

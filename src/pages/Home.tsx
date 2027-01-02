@@ -393,7 +393,7 @@ export const Home = () => {
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                                             <div className="service-icon"><FileDown size={28} /></div>
                                             <span style={{ fontSize: '0.7rem', fontWeight: 800, background: 'rgba(0, 242, 254, 0.1)', border: '1px solid rgba(0, 242, 254, 0.25)', padding: '0.2rem 0.6rem', borderRadius: '6px', color: '#00f2fe', letterSpacing: '0.05em' }}>
-                                                PDF · 39 €
+                                                PDF · 59 €
                                             </span>
                                         </div>
                                         <h3>Plan 12 Semanas 3K–5K (PDF)</h3>
@@ -474,7 +474,7 @@ export const Home = () => {
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                                             <div className="service-icon"><FileDown size={28} /></div>
                                             <span style={{ fontSize: '0.7rem', fontWeight: 800, background: 'rgba(0, 242, 254, 0.1)', border: '1px solid rgba(0, 242, 254, 0.25)', padding: '0.2rem 0.6rem', borderRadius: '6px', color: '#00f2fe', letterSpacing: '0.05em' }}>
-                                                PDF · 39 €
+                                                PDF · 59 €
                                             </span>
                                         </div>
                                         <h3>Plan 12 Semanas 3K–5K (PDF)</h3>

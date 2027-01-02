@@ -183,6 +183,7 @@ export const Contact = () => {
                                                 <option value="Planes de Entrenamiento">Planes de Entrenamiento</option>
                                                 <option value="Clínics Presenciales">Clínics Presenciales</option>
                                                 <option value="Pack Progreso Trimestral (5+1)">Pack Progreso Trimestral (5+1) · Cabrils</option>
+                                                <option value="Plan 12 Semanas 3K-5K (PDF)">Plan 12 Semanas 3K–5K (PDF · 39€)</option>
                                                 <option value="Asesoría">Asesoría / Consultas</option>
                                                 <option value="Otro">Otro</option>
                                             </select>

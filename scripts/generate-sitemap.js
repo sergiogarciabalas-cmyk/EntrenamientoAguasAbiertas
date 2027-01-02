@@ -30,6 +30,7 @@ async function generateSitemap() {
             { path: '/', changefreq: 'weekly', priority: '1.0' },
             { path: '/servicios', changefreq: 'weekly', priority: '0.9' },
             { path: '/servicios/pack-progreso-trimestral', changefreq: 'weekly', priority: '0.9' },
+            { path: '/servicios/plan-12-semanas-3k-5k', changefreq: 'weekly', priority: '0.9' },
             { path: '/servicios/plan-entrenamiento-online-o-mixto', changefreq: 'weekly', priority: '0.9' },
             { path: '/servicios/planes-entrenamiento-en-grupo', changefreq: 'weekly', priority: '0.9' },
             { path: '/servicios/clinics-presenciales', changefreq: 'weekly', priority: '0.9' },

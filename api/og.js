@@ -13,6 +13,7 @@ const STATIC_ROUTE_SEO = {
             <p>Descubre todos los servicios de Sergi García (Sergi Swim Coach) para nadadores de todos los niveles, online y presencial en Cabrils, Mataró y El Maresme (Barcelona).</p>
             <ul>
                 <li><a href="/servicios/pack-progreso-trimestral">Pack Progreso Trimestral (5+1) en Piscina de Cabrils · 300€ (50€/sesión)</a></li>
+                <li><a href="/servicios/plan-12-semanas-3k-5k">Plan Entrenamiento Aguas Abiertas 12 Semanas (3K–5K) · PDF descargable 39€</a></li>
                 <li><a href="/servicios/plan-entrenamiento-online-o-mixto">Planes de entrenamiento individualizados online o mixtos</a></li>
                 <li><a href="/servicios/planes-entrenamiento-en-grupo">Planes de entrenamiento en grupo</a></li>
                 <li><a href="/clases-presenciales">Clases presenciales de natación y aguas abiertas</a></li>
@@ -20,6 +21,30 @@ const STATIC_ROUTE_SEO = {
                 <li><a href="/servicios/asesoramiento-entrenamiento">Asesoramiento sobre entrenamiento</a></li>
                 <li><a href="/servicios/informe-tecnico-y-antropometria">Informe técnico biomecánico y antropometría</a></li>
             </ul>`,
+    },
+    'servicios/plan-12-semanas-3k-5k': {
+        title: 'Plan Entrenamiento Aguas Abiertas 12 Semanas (3K–5K) · PDF | Sergi Swim Coach',
+        description:
+            'Descarga el plan completo de 12 semanas (36 sesiones, 121.500 m) para preparar travesías de 3K a 5K. Incluye test CSS, zonas de intensidad, glosario y vídeos técnicos. Pago único 39€.',
+        schema: {
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: 'Plan Entrenamiento Aguas Abiertas 12 Semanas (3K–5K) · PDF',
+            description:
+                '36 sesiones progresivas (121.500 m) en PDF de 16 páginas para preparar travesías de 3 a 5 km, con test CSS, zonas de intensidad, glosario y vídeos técnicos.',
+            brand: { '@type': 'Brand', name: 'Sergi Swim Coach' },
+            offers: {
+                '@type': 'Offer',
+                price: '39',
+                priceCurrency: 'EUR',
+                availability: 'https://schema.org/InStock',
+                url: `${SITE_URL}/servicios/plan-12-semanas-3k-5k`,
+            },
+        },
+        noscriptHtml: `
+            <h1>Plan de Entrenamiento Aguas Abiertas: 12 Semanas (3K–5K) · PDF</h1>
+            <p>36 sesiones progresivas (121.500 m) por 39€ (pago único, IVA incluido). Incluye guía de uso, glosario, zonas de intensidad (AEL, AEM, UAN, AEI, VEL), test CSS en la Semana 4, vídeos técnicos en YouTube y cupón de 15€ para tu primer mes de Plan Online.</p>
+            <p><a href="/contacto?servicio=Plan+12+Semanas+3K-5K+(PDF)">Solicitar o comprar Plan 12 Semanas (39€)</a></p>`,
     },
     'servicios/pack-progreso-trimestral': {
         title: 'Pack Progreso Trimestral (5+1) · Piscina de Cabrils | Sergi García',

@@ -7,6 +7,7 @@
     { "source": "/informe-tecnico-y-antropometria", "destination": "/servicios/informe-tecnico-y-antropometria", "permanent": true },
     { "source": "/asesoramiento-entrenamiento", "destination": "/servicios/asesoramiento-entrenamiento", "permanent": true },
     { "source": "/pack-progreso-trimestral", "destination": "/servicios/pack-progreso-trimestral", "permanent": true },
+    { "source": "/plan-12-semanas-3k-5k", "destination": "/servicios/plan-12-semanas-3k-5k", "permanent": true },
     { "source": "/classes-natacio-cabrils", "destination": "/classes-natacio-maresme", "permanent": true },
     { "source": "/about-us", "destination": "/sobre-mi", "permanent": true },
     { "source": "/contact-us", "destination": "/contacto", "permanent": true },

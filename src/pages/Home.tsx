@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import {
     Waves, ArrowRight,
-    Users, MapPin, MessageCircle, Youtube, Activity, CalendarCheck
+    Users, MapPin, MessageCircle, Youtube, Activity, CalendarCheck, FileDown
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { client } from '../sanity';
@@ -46,6 +46,12 @@ export const Home = () => {
                 "position": 4,
                 "name": "Asesoría de entrenamiento",
                 "url": "https://entrenamientoaguasabiertas.com/servicios/asesoramiento-entrenamiento"
+            },
+            {
+                "@type": "ListItem",
+                "position": 5,
+                "name": "Plan Entrenamiento Aguas Abiertas 12 Semanas (3K–5K) · PDF",
+                "url": "https://entrenamientoaguasabiertas.com/servicios/plan-12-semanas-3k-5k"
             }
         ]
     };
@@ -282,6 +288,21 @@ export const Home = () => {
                                         </span>
                                     </Link>
                                 </RevealOnScroll>
+                                <RevealOnScroll className="delay-2">
+                                    <Link to="/servicios/plan-12-semanas-3k-5k" className="service-card glass" style={{ textDecoration: 'none', color: 'inherit' }}>
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                                            <div className="service-icon"><FileDown size={28} /></div>
+                                            <span style={{ fontSize: '0.7rem', fontWeight: 800, background: 'rgba(0, 242, 254, 0.1)', border: '1px solid rgba(0, 242, 254, 0.25)', padding: '0.2rem 0.6rem', borderRadius: '6px', color: '#00f2fe', letterSpacing: '0.05em' }}>
+                                                PDF · 39 €
+                                            </span>
+                                        </div>
+                                        <h3>Plan 12 Semanas 3K–5K (PDF)</h3>
+                                        <p>36 sesiones descargables (121.500 m) con test CSS, zonas de intensidad, glosario técnico y vídeos en YouTube. Pago único sin cuotas.</p>
+                                        <span className="text-gradient" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginTop: 'auto', fontWeight: 'bold', fontSize: '0.95rem' }}>
+                                            Ver plan descargable <ArrowRight size={16} />
+                                        </span>
+                                    </Link>
+                                </RevealOnScroll>
                                 <RevealOnScroll className="delay-1">
                                     <a href="https://swimtific.com" target="_blank" rel="noopener noreferrer" className="service-card glass" style={{ textDecoration: 'none', color: 'inherit' }}>
                                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -344,6 +365,22 @@ export const Home = () => {
                                         <p>5 sesiones presenciales de 1 h + 1 gratis en la piscina de Cabrils por 300€ (50€/sesión). Sin entrada del entrenador y con validez de 3 meses.</p>
                                         <span className="text-gradient" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginTop: 'auto', fontWeight: 'bold', fontSize: '0.95rem' }}>
                                             Ver pack trimestral <ArrowRight size={16} />
+                                        </span>
+                                    </Link>
+                                </RevealOnScroll>
+
+                                <RevealOnScroll className="delay-3">
+                                    <Link to="/servicios/plan-12-semanas-3k-5k" className="service-card glass" style={{ textDecoration: 'none', color: 'inherit' }}>
+                                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                                            <div className="service-icon"><FileDown size={28} /></div>
+                                            <span style={{ fontSize: '0.7rem', fontWeight: 800, background: 'rgba(0, 242, 254, 0.1)', border: '1px solid rgba(0, 242, 254, 0.25)', padding: '0.2rem 0.6rem', borderRadius: '6px', color: '#00f2fe', letterSpacing: '0.05em' }}>
+                                                PDF · 39 €
+                                            </span>
+                                        </div>
+                                        <h3>Plan 12 Semanas 3K–5K (PDF)</h3>
+                                        <p>36 sesiones descargables (121.500 m) con test CSS, zonas de intensidad, glosario técnico y vídeos en YouTube. Pago único sin cuotas.</p>
+                                        <span className="text-gradient" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginTop: 'auto', fontWeight: 'bold', fontSize: '0.95rem' }}>
+                                            Ver plan descargable <ArrowRight size={16} />
                                         </span>
                                     </Link>
                                 </RevealOnScroll>
